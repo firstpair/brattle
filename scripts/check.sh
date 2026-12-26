@@ -26,7 +26,8 @@ case "${1:-all}" in
     cd pier
     blood pkg add ../brattle_ferry
     python3 "$repo/scripts/client.py" blood main.blood
-    output=$(blood run)
+    blood build -o ./receipt
+    output=$(./receipt)
     report "$output";;
   rat|foundation)
     mkdir "$tmp/brattle_ferry"

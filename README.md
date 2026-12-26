@@ -22,6 +22,8 @@ Use Bash and Python 3. Choose a machine with the appropriate compiler for each r
 
 Each mode checks the package and the two-line receipt. The Rattle clients execute the same five assertion bodies. The Foundation mode also runs the proved executable. Run `scripts/refusal.sh` with the same argument to catch a deliberate error in an isolated copy. Run `scripts/den.sh` with rat to sign and consume a release in a disposable local Den. None of these scripts writes to a public registry.
 
+The Blood check builds and runs the executable in two steps. In an x86-64 Linux container emulated on Apple silicon, `blood run` exited 255 even for a fresh greeting. To follow chapter 10 in that environment, use `blood build -o ./receipt && ./receipt` for the last step. The direct `blood run` command worked on native macOS.
+
 For a new Blood project use `blood pkg add github:firstpair/brattle@v0.1.0 --name brattle_ferry`. For Rattle, use `rat add brattle_ferry --path /path/to/brattle/examples/rattle`. See [the Den submission](https://github.com/querygraph/den/pull/7) for publication status.
 
 ## Rebuild the text
