@@ -1,0 +1,57 @@
+namespace brattle_ferry
+
+test "split or stay" {
+    assert offer(2, 3) == 2
+    assert offer(5, 3) == 3
+    assert reserve(5, 5) == 0
+    assert reserve(255, 0) == 255
+}
+
+test "two refusals" {
+    let free: u8 = 5
+    assert board(mut free, 3)
+    assert !board(mut free, 0)
+    assert !board(mut free, 3)
+    assert free == 2
+    assert board(mut free, 2)
+    assert free == 0
+}
+
+test "gate bytes" {
+    assert decode(48) is .None
+    assert decode(49) == Option.Some(1)
+    assert decode(57) == Option.Some(9)
+    assert decode(58) is .None
+    assert decode(255) is .None
+}
+
+test "no queue jumping" {
+    assert load("332", 5) == (1, 2)
+    assert load("32", 5) == (2, 0)
+    assert load("3?2", 5) == (1, 2)
+    assert load("", 5) == (0, 5)
+}
+
+test "all byte pairs" {
+    for f in 0..256 {
+        for p in 0..256 {
+            let left = f.to_u8()
+            let took = board(mut left, p.to_u8())
+            assert took == (p > 0 && p <= f)
+            let charged = if took { p } else { 0 }
+            assert left.to_u64() + charged == f
+        }
+    }
+}
+
+test "charter sale" {
+    let free: u8 = 5
+    assert !charter(mut free, "332")
+    assert free == 5
+    assert !charter(mut free, "3?")
+    assert free == 5
+    assert charter(mut free, "")
+    assert free == 5
+    assert charter(mut free, "32")
+    assert free == 0
+}
