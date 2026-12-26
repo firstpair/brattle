@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../firstpair/publishing/book.build.schema.json",
+  "schemaVersion": 1,
+  "manuscript": "paper.md",
+  "metadata": "metadata.yaml",
+  "css": "../house/reader.css",
+  "stem": "continuous-proving",
+  "version": {
+    "source": "literal",
+    "value": "1.0.0"
+  },
+  "edition": "full",
+  "dist": "dist",
+  "buildDir": "build",
+  "primaryFormat": "typst",
+  "mobi": false,
+  "pandoc": {
+    "reader": "markdown",
+    "tocDepth": 2,
+    "numberSections": false
+  },
+  "pdf": {
+    "coverImage": "art/cover.png",
+    "coverWidth": "8.5in",
+    "coverHeight": "12.75in",
+    "args": [
+      "--template=${repoRoot}/../house/layout.typ",
+      "--lua-filter=${repoRoot}/../house/pdf.lua"
+    ]
+  },
+  "epub": {
+    "coverImage": "art/cover.png",
+    "imprint": true,
+    "titlePage": false
+  },
+  "html": {
+    "splitLevel": 1,
+    "luaFilter": "../house/html.lua"
+  },
+  "headboardImage": "art/headboard.png"
+}

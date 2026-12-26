@@ -1,0 +1,39 @@
+# Continuous Proving on First Pair
+
+slug: continuous-proving
+shelf: programming, querygraph
+default_edition: full
+
+This repository owns the text, the art and the evidence. First Pair owns the builder, the catalog and the uploads. Read `~/src/firstpair/AGENTS.md` before you publish.
+
+## Build
+
+Commit and push, then:
+
+```sh
+papers/paper.py build continuous-proving
+```
+
+## Publish
+
+From `~/src/firstpair`, with both repositories clean and pushed:
+
+```sh
+publish_paper() {
+  npm run library:publish -- "$HOME/src/brattle/papers/continuous-proving" \
+    --title "Continuous Proving" \
+    --kicker "White Paper" \
+    --accent "#ad3826" --lang en \
+    --description "A proof is about exact code, exact dependencies, an exact prover and an exact build, and all four keep moving. This white paper argues that software has turned toward formal verification for good, and designs the third stage of CI/CD, with a registry that remembers what is proved and since when." \
+    --source "https://github.com/firstpair/brattle/tree/main/papers/continuous-proving" \
+    --tags "Formal verification,CI/CD,Rattle,Blood,Rust,rat,Den" "$@"
+}
+publish_paper --dry-run --no-build --no-deploy --no-icloud --no-smoke
+publish_paper --no-deploy
+```
+
+The push of First Pair's repository deploys it. Compare the public PDF and EPUB with `dist`, and open the page, the reader and the chapters.
+
+## Published editions
+
+None yet.
