@@ -23,6 +23,8 @@ blood run
 
 The `--name` matters. The repository is named `brattle` and the library declares `brattle_ferry`. Omitting that argument produced a package name mismatch in our trial. Blood recorded the commit and the content hash in `package.lock`. Keep it. Another checkout can fetch those contents and use `blood check --frozen` to catch an unrecorded dependency change.
 
+On native macOS, `blood run` printed the receipt. In an emulated x86-64 Linux container it exited 255 even for a new greeting. In that environment, use `blood build -o ./receipt && ./receipt`. The script uses this two-step form on both systems.
+
 For a local edit, the library and application must be members of the same Blood workspace. Put their folders beside each other. Name the library folder `brattle_ferry` and put the following in `workspace.blood` above them.
 
 ```blood

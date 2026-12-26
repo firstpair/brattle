@@ -1,4 +1,4 @@
-#let ink = rgb("#102c39")
+#let ink = rgb("#03263d")
 #let sea = rgb("#066964")
 #let clay = rgb("#ad3826")
 #let mist = rgb("#eff6f4")
@@ -7,7 +7,7 @@
 #let mono = ("Menlo","STIX Two Math","Arial Unicode MS")
 #let label(s) = text(font:sans,weight:"bold",size:9pt,tracking:1pt,s)
 #let rule() = line(length:100%, stroke:.6pt+rgb("#aec7c1"))
-#set document(title:"Blood and Rattle, Side by Side",author:"Alexy Khrabrov")
+#set document(title:"The Brattle Ferry",author:"Alexy Khrabrov")
 #set page(width:8.5in,height:12.75in,margin:(x:49pt,top:65pt,bottom:61pt),
   header: context if counter(page).get().first()>1 [
     #text(fill:clay)[#label("BLOOD")] #label(" / ") #text(fill:sea)[#label("RATTLE")]
@@ -57,11 +57,12 @@
 #v(18pt)
 #block(width:100%,fill:ink,inset:25pt)[
   #set text(font:sans,fill:white)
-  #text(size:38pt,weight:"bold",tracking:-1pt)[Blood and Rattle, \
-  Side by Side]
+  #text(size:39pt,weight:"bold",tracking:-1pt)[$title$]
   #v(8pt)
   #text(size:16pt,fill:rgb("#ffcf79"))[$subtitle$]
 ]
+#v(16pt)
+$artwork$
 #v(12pt)
 #text(font:sans,size:19pt)[$for(author)$$author$$endfor$]
 #v(1fr)

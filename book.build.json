@@ -4,7 +4,7 @@
   "bookRoot": "book", "manuscript": "build/brattle.md",
   "metadata": "metadata.yaml", "css": "book/reader.css",
   "headboardImage": "cover/headboard.png", "stem": "brattle",
-  "version": {"source":"literal", "value":"1.0.0"},
+  "version": {"source":"literal", "value":"1.0.1"},
   "edition":"full", "dist":"dist", "buildDir":"build",
   "primaryFormat":"typst", "mobi":false,
   "pandoc":{"reader":"markdown+fenced_divs-smart","tocDepth":2,"numberSections":false},

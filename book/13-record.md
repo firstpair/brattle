@@ -39,7 +39,11 @@ Blood package, BLAKE3
 bcbadd8d82e0eb64a6e86010e224519fb939b73a569171ad202f13d1c7a107f8
 Rattle scute archive, SHA-256
 ef22769b7fdeea48845e017fa55b5360ec19537cbfd72c554993c0818ea4dd68
+Foundation zip, SHA-256
+093e102d70f15fd23ae5a32b26af7fa848ddb1c9e1fe94e6d50abc4f2ba451d7
 ```
+
+The illustrated edition is called *The Brattle Ferry*. Both packages were released under the earlier book title, *Blood and Rattle, Side by Side*. We have kept their original files so that readers of either edition can check the same digests.
 
 Each digest identifies a different object. Comparing their strings with one another tells you nothing. Compare each with the object that its tool reports.
 

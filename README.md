@@ -1,4 +1,8 @@
-# Blood and Rattle, Side by Side
+# The Brattle Ferry
+
+**Rattle and Blood, Side by Side**
+
+[![The Brattle Ferry](cover/headboard.png)](https://firstpair.org/books/brattle/)
 
 A practical First Pair guide to writing, testing and packaging the same programs in two systems languages. The manuscript and its runnable examples live here.
 
@@ -24,8 +28,12 @@ Each mode checks the package and the two-line receipt. The Rattle clients execut
 
 The Blood check builds and runs the executable in two steps. In an x86-64 Linux container emulated on Apple silicon, `blood run` exited 255 even for a fresh greeting. To follow chapter 10 in that environment, use `blood build -o ./receipt && ./receipt` for the last step. The direct `blood run` command worked on native macOS.
 
-For a new Blood project use `blood pkg add github:firstpair/brattle@v0.1.0 --name brattle_ferry`. For Rattle, use `rat add brattle_ferry --path /path/to/brattle/examples/rattle`. See [the Den submission](https://github.com/querygraph/den/pull/7) for publication status.
+## Install the examples
+
+* Blood uses `blood pkg add github:firstpair/brattle@v0.1.0 --name brattle_ferry` from [the public tag](https://github.com/firstpair/brattle/tree/v0.1.0).
+* rat uses `rat add brattle_ferry@=0.1.0` from [the Den](https://den.rattle.fast/p/brattle_ferry.html).
+* Foundation uses `cargo rattle add brattle_ferry@0.1.0 --index https://den.rattle.fast/rattle-index/`. Include `brattle_ferry` in your crate’s `deps` as shown in chapter 10.
 
 ## Rebuild the text
 
-The [chapters](book) use listing markers. Run `python3 scripts/assemble.py` to read the expanded Markdown in `build/brattle.md`. [FIRSTPAIR.md](FIRSTPAIR.md) describes the print, EPUB and web builds. The ferry, type and headboard are drawn directly in Typst.
+The [chapters](book) use listing markers. Run `python3 scripts/assemble.py` to read the expanded Markdown in `build/brattle.md`. [FIRSTPAIR.md](FIRSTPAIR.md) describes the print, EPUB and web builds. The finished [cover](cover/brattle.png) and [headboard](cover/headboard.png) belong to this edition. The released example packages still refer to the first edition by its original title, *Blood and Rattle, Side by Side*.

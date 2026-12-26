@@ -1,5 +1,7 @@
 # 1. Two empty seats
 
+![A jeep bearing the Rattle and Blood emblems crosses from the desert to the mountains.](cover/headboard.png){#ferry-banner width=100%}
+
 Five seats are left on the last ferry. A family of three steps aboard. The next family has three people too. Behind them, a couple can see two empty seats through the window.
 
 Do you wave the couple through?

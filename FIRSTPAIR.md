@@ -1,4 +1,4 @@
-# Blood and Rattle, Side by Side
+# The Brattle Ferry
 
 slug: brattle
 shelf: programming, querygraph
@@ -12,11 +12,11 @@ This repository owns a single, original English edition, its art, the comparison
 
 Use the installed First Pair publishing toolchain. Check the host and install or refresh it via publishing/scripts/install-toolchain.sh when necessary. Run the three modes of scripts/check.sh and scripts/refusal.sh on suitable machines as documented in README.md. Run scripts/den.sh with rat. Do not upload examples as part of the book build.
 
-From the source root, to regenerate the art if changed, check the manuscript, then build after committing and pushing the source:
+The illustrated edition uses the finished artwork in `cover/brattle.png` and `cover/headboard.png`. These are the copies of `brattle-ferry-cover.png` and `brattle-ferry-headboard.png` from the Art folder. The 1.0.1 edition replaces the first cover and carries its new title. The published 0.1.0 packages retain their original metadata.
+
+From the source root, check the manuscript and build after committing and pushing the source.
 
 ```sh
-typst compile --ppi 216 cover/cover.typ cover/brattle.png
-typst compile --ppi 144 cover/banner.typ cover/headboard.png
 python3 scripts/assemble.py
 "$HOME/src/firstpair/publishing/scripts/build-library-book.sh" --repo-root "$PWD"
 ```
@@ -30,9 +30,9 @@ With both upstreams synchronized and a current verified dist, run from ~/src/fir
 ```sh
 publish_brattle() {
   npm run library:publish -- "$HOME/src/brattle" \
-    --title "Blood and Rattle, Side by Side" \
-    --kicker "One ferry, six functions, two languages" \
-    --accent "#086964" --lang en \
+    --title "The Brattle Ferry" \
+    --kicker "Rattle and Blood, Side by Side" \
+    --accent "#00304b" --lang en \
     --source "https://github.com/firstpair/brattle" \
     --tags "Blood,Rattle,rat,Den,AnTT,Programming languages" "$@"
 }

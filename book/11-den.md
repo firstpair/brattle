@@ -57,9 +57,9 @@ Our audit reported `proved by the den with Rattle 3237c1496`. The client printed
 
 ## What the public tools read
 
-The public [Rattle Den](https://den.rattle.fast/) is the default for rat. From a new shell, query it with `rat search brattle_ferry` and `rat info brattle_ferry`. Once the release is listed, the same `rat add` command works in a new application without the lab variables. Use the path recipe if the release has not reached your index.
+The [Rattle view of the Den](https://den.rattle.fast/) lists our scute. From a fresh shell, query it with `rat search brattle_ferry` and `rat info brattle_ferry`. Use the same `rat add brattle_ferry@=0.1.0` in a new application without the lab variables. Check the release number before using the exact pin.
 
-The Foundation tool can read the Den's separate package index. For a listed release, start a fresh Foundation client and use the following in its directory.
+The Foundation tool can read the Den's separate package index. Start a fresh Foundation client and use the following in its directory.
 
 ```sh
 cargo rattle add brattle_ferry@0.1.0 \
@@ -69,6 +69,28 @@ cargo rattle add brattle_ferry@0.1.0 \
 Check the crate's `deps` again. Keep the package metadata the command fetched. With a package that has other dependencies, `cargo rattle update` with the same index can resolve them. The index gives the Foundation tool a checksum for each archive. The rat grant policy and the signed Den history are separate mechanisms. Keep track of which client you used.
 
 For Blood, the consumer is `blood pkg add`. The tagged Git recipe in the previous chapter is the reproducible source route for this edition. When using a Blood listing in the Den, take its exact repository URL, tag and hash from the release record. A mirror can have its own commit even when Blood computes the same package hash. Read `blood pkg info brattle_ferry` after the add. Keep the source consistent through the dependency tree.
+
+The keeper also took the tagged Blood package through a private trial of the shared Den. Its copy had the same package hash. All six tests passed in both engines, and a fresh client printed the two lines from the pier. The five safety checks were proved. One precondition and three postconditions remained runtime checks. Look for a release record on `den.blood.fast` before using the mirror. The tagged Git command works independently of the listing.
+
+## Check both archives
+
+Take a look at the [public scute record](https://den.rattle.fast/index/brattle_ferry.json) and the [Foundation entry](https://den.rattle.fast/rattle-index/packages/br/brattle_ferry.json). The same library has two different checksums. rat receives a compressed tar archive with `rat.toml`. The Foundation client receives a zip with `Rattle.json`. Compare the program and the specifications inside the two packages.
+
+```sh
+den=https://den.rattle.fast
+curl -fsSL "$den/pkg/brattle_ferry/0.1.0.tar.gz" -o ferry.tar.gz
+base="$den/rattle-index/archives/brattle_ferry"
+curl -fsSL "$base/brattle_ferry-0.1.0.zip" -o ferry.zip
+shasum -a 256 ferry.tar.gz ferry.zip
+for file in src/lib.rt specs/Lib.antt proofs/Lib.antt proofs/Invariants.antt
+do
+  tar -xOzf ferry.tar.gz "$file" > from-rat
+  unzip -p ferry.zip "brattle_ferry-0.1.0/$file" > from-kit
+  cmp from-rat from-kit || exit 1
+done
+```
+
+Run this in an empty directory. All four comparisons were silent. The clients check the identity of the package they fetch. This extra step answers a question about the two clients together. Are they asking the two compilers to prove exactly the same files?
 
 ## A change worth a new version
 

@@ -34,3 +34,6 @@ pre > code.sourceCode > span { display:inline !important; }
   .sitenav span.navlink-label { min-width:0; margin-right:.3em; font-weight:bold; }
   .sitenav { font-size:.9em; gap:.3em; }
 }
+#ferry-banner { margin:1.2em 0; }
+#ferry-banner img { display:block; width:100%; height:auto; }
+#ferry-banner figcaption { font:italic .96rem/1.4 Georgia,serif; color:#455462; margin-top:.55em; }

@@ -18,7 +18,18 @@ function Div(d)
 end
 
 function Header(h)
-  if h.level==2 and (h.identifier=="an-expression-with-no-machine-instruction" or h.identifier=="exercise-3.-make-bad-tickets-visible" or h.identifier=="identities-worth-keeping") then
+  if h.level==2 and (h.identifier=="an-expression-with-no-machine-instruction" or h.identifier=="exercise-3.-make-bad-tickets-visible" or h.identifier=="check-both-archives" or h.identifier=="identities-worth-keeping") then
     return {pandoc.RawBlock("typst","#pagebreak(weak:true)"), h}
   end
+end
+
+-- The reflowable editions open chapter one with the banner. Put it on
+-- the title page in print so it stays with the title and author.
+function Pandoc(doc)
+  local banner = doc.blocks[2]
+  if banner.t == "Figure" then banner = banner.content[1] end
+  assert(banner.content[1].t == "Image" and banner.content[1].src == "cover/headboard.png")
+  doc.meta.artwork = pandoc.MetaInlines({banner.content[1]})
+  doc.blocks:remove(2)
+  return doc
 end
