@@ -1,6 +1,6 @@
 # 13. A reader's verification record
 
-Here is what was checked for this edition on 26 December 2026. These observations describe the committed examples. They are not a speed comparison. The Blood and Rattle programs used different machines, and a proof kit, a Docker image and a native compiler start with different work already done.
+Here is what was checked for this edition on 26 December 2026. These observations describe the committed examples. They are not a speed comparison. The checks spanned two machines. A proof kit, a Docker image and a native compiler start with different work already done.
 
 ## What to reproduce
 

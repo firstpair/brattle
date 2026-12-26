@@ -53,7 +53,7 @@ rat setup
 scripts/check.sh rat
 ```
 
-The compiler here targets x86-64 Linux. We used an existing container on an Intel Mac. Allow time and disk space for the prover on a fresh installation. If Docker cannot run x86-64 Linux programs on your host, move this bench to a machine that can. The source files will be identical.
+The compiler here targets x86-64 Linux. We used an existing container on an Intel Mac and repeated the rat check in a local Docker container on Apple silicon. Allow time and disk space for the prover on a fresh installation. If Docker cannot run x86-64 Linux programs on your host, move this bench to a machine that can. The source files will be identical.
 
 The library has a `rat.toml`, a `rat.lock` and three places to look for meaning. The program is in `src/lib.rt`. The mathematical description of the line lives in `specs/Lib.antt`. The `proofs` directory explains how to check the loop. A Rattle package in the Den is called a *scute*.
 
