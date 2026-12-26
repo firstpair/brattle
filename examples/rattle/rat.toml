@@ -3,5 +3,6 @@ name = "brattle_ferry"
 version = "0.1.0"
 description = "Ferry boarding examples from Blood and Rattle, Side by Side. Decode party sizes, keep groups together, and stop a queue at its first refusal."
 license = "Apache-2.0"
+repository = "https://github.com/firstpair/brattle"
 
 [dependencies]

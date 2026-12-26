@@ -5,3 +5,25 @@ A practical First Pair guide to writing, testing and packaging the same programs
 **Code licensing**
 
 The paired [Blood](examples/blood) and [Rattle](examples/rattle) packages are available under Apache-2.0. The tag `v0.1.0` contains the Blood package alone at its root for `blood pkg add`. Use `main` for the book and both sets of sources.
+
+## Read and run
+
+[Book page](https://firstpair.org/books/brattle/) · [Web reader](https://firstpair.org/read/brattle/) · [PDF](https://firstpair.org/brattle/pdf/) · [EPUB](https://firstpair.org/brattle/epub/)
+
+Five seats, a queue of `332`, and an invoice that must be accepted or refused as a whole. The six functions in each package cover splitting, reserving, boarding, decoding, walking the line, and committing a charter. The two client listings are in the package READMEs.
+
+Use Bash and Python 3. Choose a machine with the appropriate compiler for each row.
+
+| Check | Tools | Command |
+| --- | --- | --- |
+| Blood | [0.0.24](https://github.com/anomalyco/blood/releases/tag/v0.0.24), native toolchain | `scripts/check.sh blood` |
+| Anthropic Rattle | [rat](https://github.com/querygraph/rat/tree/a2dd340d8ecff7f3e2106f2533d9d6f243cb3b5f), Docker with x86-64 Linux | `scripts/check.sh rat` |
+| Foundation Rattle | [0.1.0-preview.3](https://github.com/rattle-foundation/rattle/releases/tag/v0.1.0-preview.3), x86-64 Linux, Cargo and the complete kit on PATH | `scripts/check.sh foundation` |
+
+Each mode checks the package and the two-line receipt. The Rattle clients execute the same five assertion bodies. The Foundation mode also runs the proved executable. Run `scripts/refusal.sh` with the same argument to catch a deliberate error in an isolated copy. Run `scripts/den.sh` with rat to sign and consume a release in a disposable local Den. None of these scripts writes to a public registry.
+
+For a new Blood project use `blood pkg add github:firstpair/brattle@v0.1.0 --name brattle_ferry`. For Rattle, use `rat add brattle_ferry --path /path/to/brattle/examples/rattle`. See [the Den submission](https://github.com/querygraph/den/pull/7) for publication status.
+
+## Rebuild the text
+
+The [chapters](book) use listing markers. Run `python3 scripts/assemble.py` to read the expanded Markdown in `build/brattle.md`. [FIRSTPAIR.md](FIRSTPAIR.md) describes the print, EPUB and web builds. The ferry, type and headboard are drawn directly in Typst.

@@ -1,0 +1,18 @@
+{
+  "$schema": "../firstpair/publishing/book.build.schema.json",
+  "schemaVersion": 1,
+  "bookRoot": "book", "manuscript": "build/brattle.md",
+  "metadata": "metadata.yaml", "css": "book/reader.css",
+  "headboardImage": "cover/headboard.png", "stem": "brattle",
+  "version": {"source":"literal", "value":"1.0.0"},
+  "edition":"full", "dist":"dist", "buildDir":"build",
+  "primaryFormat":"typst", "mobi":false,
+  "pandoc":{"reader":"markdown+fenced_divs-smart","tocDepth":2,"numberSections":false},
+  "pdf":{
+    "coverImage":"cover/brattle.png", "coverWidth":"8.5in", "coverHeight":"12.75in",
+    "args":["--template=${repoRoot}/book/layout.typ","--lua-filter=${repoRoot}/scripts/pairs.lua"]
+  },
+  "epub":{"coverImage":"cover/brattle.png","imprint":true,"titlePage":false},
+  "html":{"splitLevel":1,"luaFilter":"scripts/html.lua"},
+  "hooks":{"prepare":"python3 scripts/assemble.py"}
+}
