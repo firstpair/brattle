@@ -1,0 +1,15 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from RattleGenerated.Prelude use drop, ◌≡◌, length, ◌≤◌, ◌-◌
+from Rattle.brattle_ferry.crate.given use load-given
+
+from Rattle.brattle_ferry.specs use manifest
+
+abbrev pub load {𝓁} : load-given {𝓁, _}
+load = record {
+    loop-i = λ now.
+        (manifest now.i now.free (drop now.i now.queue.now)
+         ≡ manifest 0 now.capacity now.queue.now)
+        × (now.i ≤ length now.queue.now) × (now.free ≤ now.capacity);
+    loop-i-measure = λ now. length now.queue - now.i;
+}

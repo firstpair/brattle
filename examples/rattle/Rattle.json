@@ -1,0 +1,5 @@
+{
+  "name": "brattle_ferry",
+  "version": "0.1.0",
+  "crates": {"brattle_ferry": {"path": ".", "deps": ["std"]}}
+}

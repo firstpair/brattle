@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use
+    List, ℕ, [], ◌∷◌, cond, leb, ◌&&◌, ◌+◌, ◌-◌
+
+abbrev pub manifest : ℕ → ℕ → List ℕ → ℕ × ℕ
+manifest i free [] = (i, free)
+manifest i free (b ∷ rest) =
+    cond (leb 49 b && leb b 57 && leb (b - 48) free)
+        (manifest (i + 1) (free - (b - 48)) rest)
+        (i, free)

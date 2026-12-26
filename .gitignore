@@ -5,3 +5,5 @@ dist/
 .blood/
 .DS_Store
 __pycache__/
+
+examples/rattle/target/
