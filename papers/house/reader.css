@@ -29,7 +29,13 @@ pre > code.sourceCode > span { display: inline !important; }
   .sitenav { font-size: .9em; gap: .3em; }
 }
 
-/* The linked covers also travel in the EPUB. Keep the pairs on facing columns. */
+@media screen and (max-width: 23em) {
+  table { font-size: .77em; }
+  th, td { padding: .48em .21em; }
+  th { overflow-wrap: anywhere; }
+}
+
+/* The linked covers also travel in the EPUB. */
 .casebooks { margin: 1.3em auto; max-width: 38rem; text-align: center; }
 .casebooks p { display: inline-block; vertical-align: top; width: 48%; margin: .6em 0; break-inside: avoid; font: .92em/1.4 system-ui, sans-serif; }
 .casebooks img { width: 74% !important; max-width: 10.5rem; height: auto; margin-bottom: .35em; }
