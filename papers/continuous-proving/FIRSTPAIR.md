@@ -36,4 +36,4 @@ The push of First Pair's repository deploys it. Compare the public PDF and EPUB 
 
 ## Published editions
 
-None yet.
+- 1.0.0 (`1.0.0-eec4bb91`), 26 December 2026: https://firstpair.org/books/continuous-proving/
