@@ -1,6 +1,6 @@
 # Evidence for Continuous Proving II
 
-Run `python3 summarize.py` in this directory with Python 3.10 or newer. It reads the five small tables here without a network connection or a compiler. The observations are from 26 December 2026, Pacific time, and from the morning after. There are three different sources of evidence.
+Run `python3 summarize.py` in this directory with Python 3.10 or newer. It reads the six small tables here without a network connection or a compiler. The observations are from 26 December 2026, Pacific time, and from the morning after. There are three different sources of evidence.
 
 * We rebuilt eight checkers for the 190-file experiment and timed the C++ builds for this paper.
 * The Arena measured the submission and leaderboard runs. We joined their records. We did not rerun Mathlib for the paper.
@@ -62,6 +62,7 @@ For PluPlu, the Pluca comparison of [the first job](https://github.com/leanprove
 * Join on the Arena test name and `test_hash`. Preserve each run's `status`, `wall_time` in seconds and `instructions`. Exclude the twelve `either` cases from correctness counts. The two scored Orleans declines were `perf/discarded-argument-chain` and `renovation/169_byteArrayNotString`.
 * For the four-way comparison take `perf/` rows present in the PR, excluding the one performance decline. For the two PluPlu revisions and the BLean comparison include it again. Sum before rounding. These are descriptive totals from separate CI jobs, with no estimate of variance.
 * `arena-morning.csv` has the same 514 tests from the board of [8701363d](https://github.com/leanprover/lean-kernel-arena/tree/8701363daf6ca24f796b85b1892dfa4da3a4c3ee), timestamp 2026-12-27 08:48:24 UTC, with PluPlu [e61f5d0](https://github.com/firstpair/pluplu/tree/e61f5d096a6fcafb7c54fd06a648d24308c54d7a) and Orleans [6dd2fb5](https://github.com/querygraph/orleans/tree/6dd2fb5). Every test has the hash it had the evening before. The board had kept the runs of LeanOx and BLean, whose revisions hadn't changed, so their numbers are identical. The second table of seconds uses the same 52 files as the first.
+* `arena-later.csv` has the same tests from the board of 2026-12-27 16:32:04 UTC, revision adb6c8a6, for the two checkers that had changed by then: PluPlu [79758f9](https://github.com/firstpair/pluplu/tree/79758f94e65c5fb9f34d06fe1a802c07ffd9bb43) and Orleans [6957560](https://github.com/querygraph/orleans/tree/6957560aa5e6b66da2a521fc944f6dd0d5f791cb). It also has the processor time. Idle time is the time on the clock less an eighth of that.
 * The number 498 comes from an earlier developer suite reported in the PluPlu work log. It is a different set from the 505 PR cases and the 514 public cases.
 
 ## Attribution and local measurements

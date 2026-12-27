@@ -97,10 +97,27 @@ def morning():
               if r["expected"] == result) / 1e9) for result in ("accept", "reject")))
 
 
+def later():
+    before = {r["test"]: r for r in read("arena-morning")}
+    data = read("arena-later")
+    check(len(data) == 514 and all(r["test_hash"] == before[r["test"]]["test_hash"] for r in data), "A test changed")
+    check(all(r[n + "_status"] == before[r["test"]][n + "_status"] for r in data for n in ("orleans", "pluplu")), "A verdict changed")
+    mathlib, = [r for r in data if r["test"] == "mathlib"]
+    evening = {r["test"]: r for r in read("arena")}
+    bad = [r for r in data if r["test"].startswith("perf/") and r["expected"] == "reject" and evening[r["test"]]["5f089bb_status"]]
+    check(len(bad) == 8, "Expected eight bad performance files")
+    print("\nLater that morning: Mathlib seconds, idle share, billions of instructions, and those for the eight bad files")
+    for name in ("orleans", "pluplu"):
+        seconds = float(mathlib[name + "_seconds"])
+        print(name, "%.2f %.2f %.0f %.1f" % (seconds, 1 - float(mathlib[name + "_cpu_seconds"]) / 8 / seconds,
+              int(mathlib[name + "_instructions"]) / 1e9, sum(int(r[name + "_instructions"]) for r in bad) / 1e9))
+
+
 if __name__ == "__main__":
     replay()
     arena()
     morning()
+    later()
     print("\nBuild medians in seconds")
     for compiler in ("ftlc", "clang++"):
         samples = [float(r["seconds"]) for r in read("build") if r["compiler"] == compiler]
