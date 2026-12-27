@@ -41,7 +41,7 @@ The four C++ builds used FTLC 0.4.24 on Apple silicon. The make target can fetch
 | --- | --- |
 | [LeanOx 5a43965](https://github.com/querygraph/leanox/tree/5a43965cf8228158698cd92032b246539e3903c0) | `opam exec --switch=5.4.0+ox -- dune build --profile release -j 4 bin/main.exe` with Dune 3.24.2. The executable is `_build/default/bin/main.exe`. |
 | [BLean 8f64aa0](https://github.com/querygraph/blean/tree/8f64aa04949bf2334de73f3cc0be819989272199) | Blood 0.0.23, `BLOOD_CC=$(command -v clang) blood build --release --lto=thin -o ./blean`. No profile training. |
-| [Orleans 9c418c8](https://github.com/querygraph/orleans/tree/9c418c8d2c2e7da216b09127b98489020584312d) | `sh tools/arena-build.sh` with the compiler from the Rox image `b7665f92a83a8442` and [Rattle library 3237c1496](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56). This is an unproved build. |
+| [Orleans 9c418c8](https://github.com/querygraph/orleans/tree/9c418c8d2c2e7da216b09127b98489020584312d) | `sh tools/arena-build.sh`. The script downloads the compiler from the public archive [rox-rattle-b7665f92a83a8442](https://github.com/querygraph/orleans/blob/9c418c8d2c2e7da216b09127b98489020584312d/tools/arena-build.sh#L22-L23), checks its SHA-256 and takes [Rattle library 3237c1496](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56). This is an unproved build. |
 
 ```sh
 python3 replay.py run "$lab/pairs" "$LEANOX" check -j 1 '{}' > "$lab/leanox.csv"
