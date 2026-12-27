@@ -261,7 +261,7 @@ A proof answers the question that was asked. If the contract is wrong, the progr
 
 Every proof ends somewhere. Rattle's end at a model of the processor and of Linux, whose match with the real ones is tested and not proved. Its authors warn against using it to verify hostile code [12]. A registry that accepts proofs from strangers therefore needs sealed machines, and in time a second checker.
 
-Our own practice is young. The den has one signing key and one keeper. It still asks Rattle packages to be proved whole, and takes only Rust crates and Blood packages in part. The nightly job covers the Rattle packages, and not yet the crates or Blood. It proves things again, and the improving is done by Rox and by people. The first full run was today. The den checks a package's theorems, while Rattle's final verdict on an executable takes Rattle's own complete build.
+Our own practice is young. The den has one signing key and one keeper. It still asks Rattle packages to be proved whole, and takes only Rust crates and Blood packages in part. The nightly job covers the Rattle packages, and not yet the crates or Blood. It proves things again, and the improving is done by Rox and by people. The first full run was on 26 December. The den checks a package's theorems, while Rattle's final verdict on an executable takes Rattle's own complete build.
 
 # Others on this road
 
