@@ -122,7 +122,7 @@ A team that watched only Mathlib would have celebrated both revisions and learne
 
 By half past eight the same morning the board had moved again. PluPlu's next revision checked Mathlib with 197 billion instructions instead of 272, and the clock went up, from 7.46 seconds to 8.30. Orleans came down to 8.35 seconds and 165 billion, and still spent 190 billion on the eight bad files. In both runs the eight workers stood idle for about a third of the time, probably waiting for the file. Each number is one run on a machine of its own [3, 4]. Less work isn't always less time, even for the same program and the same file.
 
-Which column will pay for a team of agents? For a nightly replay of published work I would start with the first. For a search that sends the kernel a stream of plausible mistakes, I would start by counting what gets through the elaborator and how long the failed attempts take. Eight deliberately difficult files tell us where to look. They cannot tell us the mixture our agents will send.
+Accepting or rejecting: which column will pay for a team of agents? For a nightly replay of published work I would start with the first. For a search that sends the kernel a stream of plausible mistakes, I would start by counting what gets through the elaborator and how long the failed attempts take. Eight deliberately difficult files tell us where to look. They cannot tell us the mixture our agents will send.
 
 The measure I want from a proving service is the time and cost from asking a question to getting the first checked answer, **including the cost of every abandoned attempt**. A faster way to say no may buy more mathematics per day than a faster replay of Mathlib.
 
