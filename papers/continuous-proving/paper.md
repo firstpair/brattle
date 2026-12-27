@@ -73,6 +73,12 @@ Check out [rattle.fast](https://rattle.fast) and [blood.fast](https://blood.fast
 
 # Executive summary
 
+What will programming look like when an agent can rewrite a program in the time it takes me to review a small part of it?
+
+I expect to spend more time with the code than I thought I would. A good deal of that time will go into deciding what I want the program to promise and reading the few lines on which that promise turns. An agent can bring me a first draft of both the program and its promises. Before we go much further I want to see whether we meant the same thing.
+
+And I'd like to take that green check mark home with me. When I install your package on my machine, do I get the proof too?
+
 This Rust function has a proof.
 
 ```rust
@@ -86,7 +92,7 @@ Rattle, Anthropic's verified language, reads Rust too, and it proves that `get` 
 
 Until 23 December 2026 our own registry would have marked such a crate "proved" and said no more. Now the Den marks each crate that has unsafe code, and rat says which build the proof is about.
 
-That correction is the subject of this first paper. A proof establishes a particular claim for exact code, exact dependencies, an exact prover and an exact build. All four keep moving after the release, so somebody has to keep proving.
+That correction is the subject of this first paper. Continuous Proving starts while we are designing the program and lasts as long as anyone depends on it. A proof establishes a particular claim for exact code, exact dependencies, an exact prover and an exact build. All four keep moving after the release, so somebody has to keep proving.
 
 The argument has five steps.
 
@@ -168,7 +174,9 @@ On 26 December 2026 the Den held 290 Rust crates. Rattle had proved 192 of them 
 | libm | 50 of 270 | 269 of 277 |
 | bytes | 53 of 457 | 273 of 457 |
 
-The numbers count functions with an answer about safety. Some answers depend on the parts Rox set aside. A function in the first row can be safe and still have an open question about panic. That is no proof of the whole crate, and the Den says so. But hashbrown is the hash table inside Rust's own standard library, and it would be absurd to file it under "not proved" and stop looking.
+The numbers count functions with an answer about safety. Some answers depend on the parts Rox set aside. A function in the first row can be safe and still have an open question about panic. That is no proof of the whole crate, and the Den says so. Look at hashbrown, the hash table used in Rust's own standard library. We went from knowing something about 107 functions to knowing something about 615. I want to know which of those 615 my program calls and which assumptions I have just inherited.
+
+The last row needs a story of its own. On 23 December we withdrew 34 reports after finding a fault in Rox. For `bytes` we replaced a report on the original crate and then checked a changed copy. [Part II follows all three reports](https://firstpair.org/books/continuous-proving-ii/). Installing the original gives you no right to claim the 273.
 
 # Proof is not black and white, and it doesn't stand still
 
@@ -222,9 +230,9 @@ A registry ought to make those distinctions as easy to find as the finishing tim
 
 # Build tools become proof-aware
 
-A build tool used to ask two questions: does it compile, and do the tests pass? A proof-aware one also asks what the code claims, what each claim rests on, and whether it still holds here.
+Suppose you publish a library on Friday and I install it on Monday. On Sunday one of the packages underneath it has a new release. Both of us type the same command. You get Friday's dependencies. I get Monday's. Who has checked mine?
 
-rat is our package manager. It asks those questions today.
+I can ask rat, our package manager, to prove the combination I have. The Den can try the combinations people are likely to get tomorrow, while there is still time to warn them.
 
 - **Contracts decide version numbers.** `rat publish` compares what a package requires and ensures with its last release. It refuses a number that is too small for the change.
 - **Unproved parts need permission.** A package that does input or output, calls foreign code, assumes axioms or skips proofs is refused until your project allows it, however deep in the tree it is.
@@ -374,11 +382,11 @@ What we add is to put this in one registry for several languages, to take ordina
 
 # Start on Monday
 
-1. **Pick ten functions** that would cost you the most if they were wrong. Write down what each requires and ensures. You will find a bug before you prove anything.
-2. **Give agents the proofs** and keep the contracts. Review every change to a claim.
-3. **Prove again every night**, with the newest versions of what you depend on.
-4. **Keep the record** next to the code, with the prover, the versions and the build. Never delete a failure.
-5. **Ask your suppliers** three questions: What is proved? With which prover? When did you last check?
+Take the last bug that cost you a customer or a weekend. Write down the promise you thought the program had made. Ask a colleague who uses the program to read it. It's worth finding out, before either of you starts a prover, whether you had the same promise in mind.
+
+Give the agent the code and the agreed statement. Have it try for a proof. If it comes back with a condition it needs from a library, you have your first question for a supplier. If it comes back with a counterexample, you have tomorrow's work. And if the proof goes through, record the versions, the build and the prover beside the claim.
+
+Tonight, try it with the newest dependencies you allow. Tomorrow morning you'll have two entries. Keep both. Ask your suppliers what they proved, with which prover and when they last checked.
 
 ```{=typst}
 #pagebreak(weak: true)
@@ -439,8 +447,8 @@ My mother used to bring home the cards she had to read. I want to come to work a
 22. Andrey Chudnov and others, [Continuous Formal Verification of Amazon s2n](https://link.springer.com/chapter/10.1007/978-3-319-96142-2_26), 2018.
 23. Peter O'Hearn, [Continuous Reasoning: Scaling the Impact of Formal Methods](https://ai.meta.com/research/publications/continuous-reasoning-scaling-the-impact-of-formal-methods/), 2018.
 
-The Den's package counts come from its signed list 32, of 26 December 2026. [rat](https://github.com/querygraph/rat), [Rox](https://github.com/querygraph/rox) and the [rules of the Den](https://github.com/querygraph/den) are public. The author makes all three.
+The [withdrawals](https://github.com/querygraph/rat/blob/348167cdf7302783169dddb4696ce5cccf2baab7/guide/6-rust-crates.md#what-the-counts-of-rox-mean) are documented in the rat guide. The Den's package counts come from its signed list 32, of 26 December 2026. [rat](https://github.com/querygraph/rat), [Rox](https://github.com/querygraph/rox) and the [rules of the Den](https://github.com/querygraph/den) are public. The author makes all three.
 
 The four checker covers and their linked chapters are from First Pair Press. The two book covers in the preface belong to their publishers, and the photograph of the BESM-6 is from the [Science Museum Group Collection](https://collection.sciencemuseumgroup.org.uk/objects/co8357980/besm-6-supercomputer-1968-1987), under the license in its caption. The story of the meanders first appeared in [How many ways can a river cross a road?](https://chief.sc/arnold-meanders/)
 
-I wrote the preface and worked with Claude Opus 5.6 on the paper, including the count of projects and the reading of sources. Astra helped revise this edition alongside Part II.
+I wrote the preface and worked with Claude Opus 5.6 on the paper, including the count of projects and the reading of sources. Codex helped edit the sections after the preface. Astra revised the two papers together.

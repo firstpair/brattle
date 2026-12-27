@@ -10,6 +10,8 @@ In [*Continuous Proving*, Part I](https://firstpair.org/books/continuous-proving
 
 We put that division of labor to the test with Fable, Opus and Astra. We built four implementations of Lean's kernel, LeanOx in OxCaml, BLean in Blood, Orleans in Rattle and PluPlu in C++. We were changing the very machinery we had proposed to trust. In one experimental build of PluPlu, a faster way to apply a function let 40 of 45 ill-typed terms through. Opus caught its own mistake by reading the code [2, 3].
 
+One of the unexpected pleasures of programming with AI is that I can ask for the same program four times and mean it. When the cost of a rewrite falls far enough, one of the most valuable things a programmer can leave behind is a precise account of what must remain true in every version.
+
 What should we keep from that afternoon?
 
 > Whenever a change makes two things count as the same, ask for two pairs of examples. On one pair the distinction should disappear. On the other it must survive. Run both pairs against the next checker.
@@ -51,7 +53,9 @@ That made 190 files in all. We ran them through stock Lean, LeanOx, BLean and Or
 
 The repair lets evaluation throw away the argument, but records that it did so. The checker can still reuse the result of the calculation. To reuse a type check, it must also establish that evaluation left nothing out.
 
-When we reduce a failing test we usually throw away everything unrelated. Here the most important line to keep was a definition nobody used.
+![To reproduce the mistake we had to keep an earlier card.](art/deck.png){width=88% alt="A mouse examines a punched card beside a reader and a deck marked in red."}
+
+I thought of my mother bringing her punch cards home from work and numbering the good ones in pencil, as I described in Part I. If I had handed her just the last card, both the faulty program and the repaired one would have found the mistake. We needed the deck.
 
 # Four implementations of what?
 
@@ -230,6 +234,8 @@ Astra found an earlier BLean development build in which exchanging the order of 
 
 In [*The Brattle Ferry*](https://firstpair.org/books/brattle/) a charter buys the whole queue or buys nothing. The queue is `332`. There are five seats. The first family of three fits, the second doesn't. A clerk who sells individual tickets can leave two seats. A clerk who refuses the charter must leave five [16].
 
+![The clerk has refused the charter. All five tickets should still be at the window.](art/tickets.png){width=88% alt="Five red tickets lie on the counter in front of a paddlewheel ferry."}
+
 We deliberately moved the assignment of the remaining seats ahead of the decision to refuse. The Blood type check passed. Both its native and virtual-machine tests reported two where five were expected. Rattle stopped at a clause called `intact`. It says that a false return leaves the new seat count equal to the old one.
 
 The Blood library requests no host capabilities. Its client requests standard I/O. Blood 0.0.25 reports five proved arithmetic and indexing sites in the unmodified package. Its `requires` and `ensures` conditions are checked at run time. An `assert` in a test checks the run we gave it. Which of those says that a refused sale leaves five seats? Here it is the test. In Rattle we wrote an explicit postcondition about every refusal. We chose the specifications. We could have left that clause out of Rattle too.
@@ -237,6 +243,8 @@ The Blood library requests no host capabilities. Its client requests standard I/
 [*BLean* takes a single boarding decision back to the Den](https://firstpair.org/read/blean/chapters/chapter-019.html#four-runs-three-entries). Change one no to yes in a table of 65,536 answers. Leave the seat count alone. In a private registry the first two successful runs shared one entry. The wrong answer began a second. Fixing it began a third. If we kept only the latest table we would have lost the one day worth asking about.
 
 Now suppose a payment service is added. The count in memory may be unchanged and the customer may still have been charged. Someone must read the new effect and ask what counts as a sale. Does a hold count? Who releases it? What happens if the reply is lost and the clerk tries again? The old assertion about five seats can stay true through all of this.
+
+This is where I want an agent in the design meeting. Give it the old program and the proposed change. Ask it to describe a sale that would satisfy every rule we have written and leave a customer at the window demanding a refund. Let it propose a better rule. Then let the person responsible for selling the tickets decide what a refusal means when the bank has put a hold on the money.
 
 I would have a person review every new authority at the point where it is granted, every change to the conditions of a sale and every assertion on which another party relies. I would let the tools trace those effects through intermediate calls and check the routine bounds. The useful review shows the effect and the assertion together. Each can be quite reasonable on its own.
 
@@ -265,6 +273,24 @@ The Den, our package registry, already keeps a history of proving Rattle release
 Astra gave Orleans a true equality. On one side stood two raised to the power 33,554,432. On the other stood two raised to the power 33,554,431 plus one, with the addition inside the exponent. K2 compared the exponents and accepted. On this example Lean 4.38 and K0 tried to compute a number past a size limit and refused [13].
 
 If I asked whether the numbers are equal, K2 gave me a good answer. If I asked whether my customer could replay the proof with that version of Lean under the same limit, it gave me a bad prediction. Either service is worth offering. A package registry must say which one I bought.
+
+## A library with three histories
+
+We caught the PluPlu mistake before that experimental build reached the Arena. With Rox we had the harder problem. People could already have read our answers.
+
+On December 23 we withdrew 34 reports from the Den. When Rox set aside code that Rattle couldn't read, a call in the remaining code could come to mean a call to a different function. The prover could be perfectly right about the program it saw. We had to find out whether we had shown it the right program [22].
+
+Here is the history behind the last row of Part I's table. The author of the Rust crate `bytes` gave us one version, 1.12.2. We kept three reports. Each looked at 457 functions [23].
+
+| What Rox checked | Conditional answers | What happened |
+| --- | ---: | --- |
+| Author's archive | 49 | Report withdrawn |
+| Same archive, new check | 53 | Replacement report |
+| Our changed copy, revision 2 | 273 | Separate report |
+
+Compare the first two records. The fingerprint of the source archive didn't move. The tool did. Then we changed how a macro reads a number from a sequence of bytes. Where the original cast a pointer, our copy used `try_from`. Once Rattle could follow that operation we had 220 more conditional answers. All 273 still depended on code that had been set aside.
+
+What did the author publish? What did we change in our copy? What have we learned about each one since? A registry that shows only its best figure for `bytes` 1.12.2 could let me spend a long time believing something about code I never installed.
 
 ## How to recall a proof
 
@@ -349,9 +375,23 @@ In a local prototype of our shared VS Code extension, a reader can ask for the p
 
 Next I want to go straight from that package to line 96, see the change the Den copy needed and ask for a fresh check with my versions. An agent should be able to return the same case to my editor with the old and new answers side by side. For a Blood dependency, show the bounds the compiler proved and the contracts it checks at run time. For a Rattle package, show the caller's proof against the locked versions. For OxCaml, let the reader follow Vox back to the generated AnTT. Each language has its own answer.
 
-The first demonstration I would ask for in Rox is a tank with ten liters in it. Let the agent make the change. Let it prove the new rule. Hand me the one case where my customer has lost a promise. Once that works for a proof checker, I know which demonstration to ask for next.
+## Back at the ticket window
+
+Follow the refused charter to the bank. In [Rox's account example](https://github.com/querygraph/rox/blob/a0f5326c3d12cebf6145b8b8e68be0cae34a6570/examples/guide/account.rs), one line above `withdraw` says
+
+```rust
+//@ ensures !result ==> new(account).balance == old(account).balance
+```
+
+There is our ferry rule again. If the bank refuses the withdrawal, the balance must be what it was. I'd ask the agent to keep that promise and still leave me out of pocket. A fee assessed later in the day would do it. The line is about the balance when the function returns. We have some more designing to do.
+
+After a year on the command line, I had almost forgotten how much I liked looking at code. It's a curious outcome for a project I began because AI was writing more code than I could read. The more of the work I can give to an agent, the more I care about the few lines that come back to me. Rox brought me back to VS Code, and I found myself reading Rust again.
+
+For the next proof checker I would ask the agent for one more demonstration in that window.
 
 Give me the version that made the mistake. Show me the test that catches it. Now add one good definition before it and run it again.
+
+I click **Verify**. The machine can tell me whether the code keeps that promise. I have to decide whether it's the promise I'm prepared to make to you. The green check mark is ultimately human.
 
 # Sources and method
 
@@ -378,3 +418,5 @@ This is a case study of our own work. The Arena entries and pull requests are sn
 19. Rox 0.2.1, [the tank](https://github.com/querygraph/rox/blob/v0.2.1/editors/vscode/example/tank.rs), [the editor test](https://github.com/querygraph/rox/blob/v0.2.1/editors/vscode/test/host.ts#L48-L78) and [our command-line experiment](https://github.com/firstpair/brattle/blob/main/papers/continuous-proving-ii/evidence/tank.md). The experiment uses the Intel Mac binary from the released extension. The editor test exercises approval in VS Code.
 20. rat, [reading function verdicts](https://github.com/querygraph/rat/blob/348167cdf7302783169dddb4696ce5cccf2baab7/guide/10-other-languages.md#function-by-function), and Rox, [the development command](https://github.com/querygraph/rox/blob/a0f5326c3d12cebf6145b8b8e68be0cae34a6570/README.md). We queried the Den on 27 December 2026. Later revisions can change the answer for the same crate version.
 21. [Rox development notes](https://github.com/querygraph/rox/blob/a0f5326c3d12cebf6145b8b8e68be0cae34a6570/ROX.md) and the local Grotto package view, revision `426702d`, `editors/rat/README.md`. The prototype was tried with recorded answers in VS Code. The proposed jump to a function and the fresh check from that view are still to come.
+22. rat, [the withdrawal of 34 reports](https://github.com/querygraph/rat/blob/348167cdf7302783169dddb4696ce5cccf2baab7/guide/6-rust-crates.md#what-the-counts-of-rox-mean) and [matching a report to a copy](https://github.com/querygraph/rat/blob/348167cdf7302783169dddb4696ce5cccf2baab7/src/rox.rs#L1132-L1205).
+23. The Den, [bytes 1.12.2](https://den.rattle.fast/c/bytes.html), [the original and its two reports](https://den.rattle.fast/rox/copies/bytes/1.12.2.json) and [revision 2](https://den.rattle.fast/rox/r2/copies/bytes/1.12.2.json), checked on December 27, 2026.

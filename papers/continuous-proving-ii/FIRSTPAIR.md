@@ -8,7 +8,7 @@ default_edition: full
 
 This repository owns the text, the art and the evidence. First Pair owns the builder, the catalog and the uploads. Read `~/src/firstpair/AGENTS.md` before you publish.
 
-The cover and banner are the supplied `continuous-proving-ii-cover.png` and `continuous-proving-ii-headboard.png` from the Art folder. The chart in the text plots the 45 invalid examples from the replay experiment. Each gold dot is a false acceptance by the experimental build named in the chart. To regenerate the chart from this repository's root, run
+The cover and banner are the supplied `continuous-proving-ii-cover.png` and `continuous-proving-ii-headboard.png` from the Art folder. The ferry and punched card illustrations come from the illustrated manuscript `1.0.0-16b50038`. The chart in the text plots the 45 invalid examples from the replay experiment. Each gold dot is a false acceptance by the experimental build named in the chart. To regenerate the chart from this repository's root, run
 
 ```sh
 paper=papers/continuous-proving-ii
