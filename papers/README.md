@@ -5,6 +5,7 @@ White papers from First Pair. Each has a folder of its own here, beside the book
 | Paper | About | Status |
 | --- | --- | --- |
 | [Continuous Proving](continuous-proving/paper.md) | What comes after CI/CD when software is written with its proofs | [1.1.1](https://firstpair.org/books/continuous-proving/) |
+| [Continuous Proving II](continuous-proving-ii/paper.md) | What four Lean kernels taught us about engineering with AI | Draft · [Evidence](continuous-proving-ii/evidence/) |
 
 ## Add a paper
 

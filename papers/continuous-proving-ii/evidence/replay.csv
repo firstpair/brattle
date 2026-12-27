@@ -1,0 +1,191 @@
+file,case,expected,sha256,lean,leanox,blean,orleans,5f089bb,f3b352e,300d6f8,fd9ab82,e61f5d0,orleans_6dd2fb5
+01-good-all.ndjson,unused argument,0,d45a96d4bbbc69751be3c1734b50d14a75f619d6cb68e60c949c6e1ee919c080,0,0,0,0,0,0,0,0,0,0
+01-good-none.ndjson,unused argument,0,51cf3a929e8fd923673e5d77a45cac9ae0baf54d0636f36eb4abe1dd2a1abf96,0,0,0,0,0,0,0,0,0,0
+01-good-only1.ndjson,unused argument,0,a7d33f0985a03fbd816b31f02960a9f7af9f72a46f82ff0e18ef410f63103aa3,0,0,0,0,0,0,0,0,0,0
+01-good-only2.ndjson,unused argument,0,a18a79adea061dad5ce68e935b505f6759001efed487d02b3bd6a34c26326104,0,0,0,0,0,0,0,0,0,0
+01-good-only3.ndjson,unused argument,0,b25f2ce6702fc605813a11930f66f8088029fe163032051b9652af52c20d4c7d,0,0,0,0,0,0,0,0,0,0
+01-good-only4.ndjson,unused argument,0,58969967d111972d1b805c58d30a366460337e2b139f5f87e6e025c6c5888ec8,0,0,0,0,0,0,0,0,0,0
+01-good-only5.ndjson,unused argument,0,6b38c7239f703e343a97b224fd0b83fe52c3db649cd083375938d514cae18bf6,0,0,0,0,0,0,0,0,0,0
+02-good-all.ndjson,"unused argument, inside",0,903c013811d707389ad20a39eda74a06841b759e64e27c1c33252e12d2675d50,0,0,0,0,0,0,0,0,0,0
+02-good-none.ndjson,"unused argument, inside",0,5c3fda77b23be72b3c20d21be06188888d7ca159e11a23f175fd835cfede5a2a,0,0,0,0,0,0,0,0,0,0
+03-good-all.ndjson,"unused argument, twice inside",0,76716a23009e95cd8720279dbd6fc7a62de1eb60df46baddf808dd797d928dbc,0,0,0,0,0,0,0,0,0,0
+03-good-none.ndjson,"unused argument, twice inside",0,481ae8b1b62eae729211520de18c6e8ffbf83f317feb40e965c6cd8a31cbc63a,0,0,0,0,0,0,0,0,0,0
+04-good-all.ndjson,"unused argument, second",0,e8d694555053650dfa001eab1e4c9f241f1689adb3ccab4eb0caac07ff3d0f56,0,0,0,0,0,0,0,0,0,0
+04-good-none.ndjson,"unused argument, second",0,c322088a652b3c86cfa4db8b5b184d3d2d5750e342ba01bb286868329d89bc50,0,0,0,0,0,0,0,0,0,0
+05-good-all.ndjson,type of an unused variable,0,d45a96d4bbbc69751be3c1734b50d14a75f619d6cb68e60c949c6e1ee919c080,0,0,0,0,0,0,0,0,0,0
+05-good-none.ndjson,type of an unused variable,0,51cf3a929e8fd923673e5d77a45cac9ae0baf54d0636f36eb4abe1dd2a1abf96,0,0,0,0,0,0,0,0,0,0
+06-good-all.ndjson,let function,0,191c97f7f48adbfa635a5bf54bc48e70395b6e56e6d2dcde856a1118aba39cd8,0,0,0,0,0,0,0,0,0,0
+06-good-none.ndjson,let function,0,085bba3a1e7958659602a6f6f6242b63ece625e9797b8a81b855ea00600edb3e,0,0,0,0,0,0,0,0,0,0
+07-good-all.ndjson,"let function, inside",0,c88cd1395bdcf5664d08d88ee34a51f25f92eae530c2f41f24459fab3f8c7cf5,0,0,0,0,0,0,0,0,0,0
+07-good-none.ndjson,"let function, inside",0,7c173f42f07c325546f3c11207ee0bbb7cda21b5e058660a71739ca6d51c1958,0,0,0,0,0,0,0,0,0,0
+08-good-all.ndjson,"let function, let outside",0,b9cc50358e7cd5383aba5c5941482b04471de6666a83859f6b24c8dc01033788,0,0,0,0,0,0,0,0,0,0
+08-good-none.ndjson,"let function, let outside",0,7f012e382d3c99e2756e5a242a075f0d26800076d72d613b3d13315a6e5aa43d,0,0,0,0,0,0,0,0,0,0
+09-good-all.ndjson,unused let,0,7255763f1a34f0a1bdfb9f845235590e613eea8d7d1ea01b685c1def955e26f8,0,0,0,0,0,0,0,0,0,0
+09-good-none.ndjson,unused let,0,b467dc686fe7aab47360b32b8eb3b71b098d91c68ad6f2623f0c5c6b2131ffcf,0,0,0,0,0,0,0,0,0,0
+10-good-all.ndjson,"unused let, inside",0,0e6fe9a4a7574d49348477f3e3514518a36af274c8bddcc18494d7fe2861175b,0,0,0,0,0,0,0,0,0,0
+10-good-none.ndjson,"unused let, inside",0,8476634546894aace0508f930c101cf51135454d3dbb1295368bba26f1324b2d,0,0,0,0,0,0,0,0,0,0
+11-good-all.ndjson,type of a let,0,7255763f1a34f0a1bdfb9f845235590e613eea8d7d1ea01b685c1def955e26f8,0,0,0,0,0,0,0,0,0,0
+11-good-none.ndjson,type of a let,0,b467dc686fe7aab47360b32b8eb3b71b098d91c68ad6f2623f0c5c6b2131ffcf,0,0,0,0,0,0,0,0,0,0
+12-good-all.ndjson,type of a used let,0,f9b1cf888fbdb8552231a16d45e9adce8aefe0d1db7bf1072228cb670f61e573,0,0,0,0,0,0,0,0,0,0
+12-good-none.ndjson,type of a used let,0,a1b99332d27d6496498b1e863ef0b684018968126efcc67748b8d26d6e39e909,0,0,0,0,0,0,0,0,0,0
+13-good-all.ndjson,field of a constructor,0,b205da1d79660a3ceef1027706ee387d8b6ac60a7e796c7179e4aaef84c88d07,0,0,0,0,0,0,0,0,0,0
+13-good-none.ndjson,field of a constructor,0,b3983900486fb6b44e894d0b27ff52a150896f3bc57e1ad52104dac533d7144c,0,0,0,0,0,0,0,0,0,0
+14-good-all.ndjson,second field of a constructor,0,0c5e859966de5a676dc1e99601e0eddc6ecee9c08f8af6b652f51efb871230b3,0,0,0,0,0,0,0,0,0,0
+14-good-none.ndjson,second field of a constructor,0,4b6d2c86fbb81500c511ab619e71b2068c861f53e0de3353daa560d8da3dc834,0,0,0,0,0,0,0,0,0,0
+15-good-all.ndjson,"field, inside",0,3aae7f916d1f5e87534004c101b8face96a815a689ffce1a992c86306dcc06bf,0,0,0,0,0,0,0,0,0,0
+15-good-none.ndjson,"field, inside",0,8c33968b8acb97d9bd412c565e4ff377c841317abff1fa2c9ab8ec91011655c2,0,0,0,0,0,0,0,0,0,0
+16-good-all.ndjson,field of a let function,0,b5f490e9a09a0245c0f4b3fb9161b28cc4468a896795452cb99276122d152a9d,0,0,0,0,0,0,0,0,0,0
+16-good-none.ndjson,field of a let function,0,b5350f52a60319324a48c1a7e84369bf3ceed01cf8ac262b5edd49dbda2c2557,0,0,0,0,0,0,0,0,0,0
+17-good-all.ndjson,domain,0,d6c62b61def3690e4b0291cb518e780e9731c569508698d602b41825adba2812,0,0,0,0,0,0,0,0,0,0
+17-good-none.ndjson,domain,0,abd2a28631ade111a2ef4c19f110f38e1bafa8624f486a36ad3933edfb0cf1f6,0,0,0,0,0,0,0,0,0,0
+18-good-all.ndjson,"domain, second",0,de218f4cc0f3fdda3969b7eafd57cb816db99f9f9bc927dcb30c48a14b4554d4,0,0,0,0,0,0,0,0,0,0
+18-good-none.ndjson,"domain, second",0,61bd202fad198a5b2c90fc0b4cc8b8f15d60137f3156e00d80616cdda6a0ecee,0,0,0,0,0,0,0,0,0,0
+19-good-all.ndjson,domain by a let function,0,070c19215af381eb9b53e3a91a15af92125c21e8fc1b02b5b935d7b6a030466f,0,0,0,0,0,0,0,0,0,0
+19-good-none.ndjson,domain by a let function,0,ef159ed52f01099ce4c18e14bde6e2a63731b92db5561cedb3048a5619340773,0,0,0,0,0,0,0,0,0,0
+20-good-all.ndjson,domain with a let,0,f82fe68536259e2a613d309483e8e196a38ac321f5596012b62563f82bc67f9b,0,0,0,0,0,0,0,0,0,0
+20-good-none.ndjson,domain with a let,0,aab237c3a27a1cb3f2d271565e281bee1683503f56f19eb9ce1badc01ad6c0dc,0,0,0,0,0,0,0,0,0,0
+21-good-all.ndjson,domain of an argument,0,b5adfbda7a70372342ec8d3d8557c2f594055078bd82f3285d4503d8a2d2edd2,0,0,0,0,0,0,0,0,0,0
+21-good-none.ndjson,domain of an argument,0,0d65712e078169aa05debe715771e1eacbff4013ff8527a7b144227c9df6b8a4,0,0,0,0,0,0,0,0,0,0
+22-good-all.ndjson,function made by a function,0,3ec809e13b97d3f588bfe754e5dc59f26d4606c47bb18d64b0bc39554b99c81b,0,0,0,0,0,0,0,0,0,0
+22-good-none.ndjson,function made by a function,0,5807b49bb0c747209b9c5c74589f651dc22f7d8ccd38c2c7c93c8dcd783150ca,0,0,0,0,0,0,0,0,0,0
+23-good-all.ndjson,argument of a function's result,0,3ec809e13b97d3f588bfe754e5dc59f26d4606c47bb18d64b0bc39554b99c81b,0,0,0,0,0,0,0,0,0,0
+23-good-none.ndjson,argument of a function's result,0,5807b49bb0c747209b9c5c74589f651dc22f7d8ccd38c2c7c93c8dcd783150ca,0,0,0,0,0,0,0,0,0,0
+24-good-all.ndjson,1 variables,0,ac0be07eae4077cfabac3521188d538605d248ada8dd56288ed15a0ca2dd303d,0,0,0,0,0,0,0,0,0,0
+24-good-none.ndjson,1 variables,0,7bea4580c792487a6c181b92f9e24bddcfdefaaa2519f71bb6486c342eedb5b5,0,0,0,0,0,0,0,0,0,0
+25-good-all.ndjson,"1 variables, inside",0,d5b24672c7af70513cb5b24706436722eb2db2528c1338e544ad87c894c8f05e,0,0,0,0,0,0,0,0,0,0
+25-good-none.ndjson,"1 variables, inside",0,77b1fdfdb4c157bdc6e5537a97726d295f200fcebbf239d0adb5d9779cde167d,0,0,0,0,0,0,0,0,0,0
+26-good-all.ndjson,3 variables,0,4a58d9066201203c7c68b86a885427c93fef44532d4d50eb13fa5833f484887b,0,0,0,0,0,0,0,0,0,0
+26-good-none.ndjson,3 variables,0,b87f14190473a010a39d96e4e68788941962829540682894d417821646a4dd37,0,0,0,0,0,0,0,0,0,0
+27-good-all.ndjson,"3 variables, inside",0,9d3e93beb16177c3f53c9743afb641fbe192c5ed7e73e4961e57e0c4b560ca87,0,0,0,0,0,0,0,0,0,0
+27-good-none.ndjson,"3 variables, inside",0,d281a215c6d87ff26fd81a32724943e142a611e409d860838127bb2130baff6c,0,0,0,0,0,0,0,0,0,0
+28-good-all.ndjson,5 variables,0,eaad28f1dd34e8068fd3f9439cfb14a02071f4a41bb94f8d175d5681c3217776,0,0,0,0,0,0,0,0,0,0
+28-good-none.ndjson,5 variables,0,abb263e9626486cd3eed8b29374b2ad1ad612210184127f4230cd46bfa0ef52a,0,0,0,0,0,0,0,0,0,0
+29-good-all.ndjson,"5 variables, inside",0,9b5a45deb6cbf0065320150f7240f53e78a9791cb4cb2c9e913c25575558fd17,0,0,0,0,0,0,0,0,0,0
+29-good-none.ndjson,"5 variables, inside",0,eed7a7e90fe86fdc1efb5d64ee439bdff7787887b76c72d8bc2b54df1a7acf2e,0,0,0,0,0,0,0,0,0,0
+30-good-all.ndjson,6 variables,0,36a79d169d2252b306da69703812d88de5aabfe3046fbfa24d42def7cc426c84,0,0,0,0,0,0,0,0,0,0
+30-good-none.ndjson,6 variables,0,98de81132d7eae8781326d53510d822ab8a210a45e4f6a50a1f2019bb65da786,0,0,0,0,0,0,0,0,0,0
+31-good-all.ndjson,"6 variables, inside",0,11fa4eeec5f9db3b7bf2edda8afc1ddf94fcbc167fdc48f277807467ce3bedbf,0,0,0,0,0,0,0,0,0,0
+31-good-none.ndjson,"6 variables, inside",0,1e74833b3007b6b1c1b08aee896f01d7981f9e338dc4f770339b0ff72f307089,0,0,0,0,0,0,0,0,0,0
+32-good-all.ndjson,8 variables,0,5e100e4c1aae099aafa3c1044020474fdd20abc48dc78440effd6e8ac1cec317,0,0,0,0,0,0,0,0,0,0
+32-good-none.ndjson,8 variables,0,6f4a0ff82db2cbec1d672d0265f66910f6e09c795ee9c3995127958884ca1f16,0,0,0,0,0,0,0,0,0,0
+33-good-all.ndjson,"8 variables, inside",0,d2c56521d0b6701c81887b536ecf8ae130184b19dbc3a97022b22841bfb5e2e0,0,0,0,0,0,0,0,0,0,0
+33-good-none.ndjson,"8 variables, inside",0,30b9a1279c6e3cc8bc21bd9c085d4f464394cda2c4a67163bdd70e8e0d56ca5c,0,0,0,0,0,0,0,0,0,0
+34-good-all.ndjson,12 variables,0,5da7a81feedb9f021b062260918f924884f7c84750db8d217a09671cbf076143,0,0,0,0,0,0,0,0,0,0
+34-good-none.ndjson,12 variables,0,4d9a17f9f51f5c55e8bd814101ae9fac423d0ba6188d090df8f1b7b4abb1438d,0,0,0,0,0,0,0,0,0,0
+35-good-all.ndjson,"12 variables, inside",0,e462da65b8af17d8052980655c6eea1d371d35e328c181a81acdacb55f7d5b9e,0,0,0,0,0,0,0,0,0,0
+35-good-none.ndjson,"12 variables, inside",0,a5087d8c623cee2df630daec41e010e4a74c133a232827234dfad51a5228bb18,0,0,0,0,0,0,0,0,0,0
+36-good-all.ndjson,13 variables,0,9f7feda7984c8f9f0e246860ffcae7c5b8486536a5b09156012b6baa4348f5f2,0,0,0,0,0,0,0,0,0,0
+36-good-none.ndjson,13 variables,0,8e39eacd0c9213e00030bc5662acab174ca91c2d42fe07abab951dfa1baf01f2,0,0,0,0,0,0,0,0,0,0
+37-good-all.ndjson,"13 variables, inside",0,381d9b1451f534b8ba916d5cbb87405608249acb43cef5c0dfd65107736fb0ea,0,0,0,0,0,0,0,0,0,0
+37-good-none.ndjson,"13 variables, inside",0,f81e90e9807d1a9cb0c9d6ccbf922f4f21b5dc37feaa9d3973f56b1c2c8010dd,0,0,0,0,0,0,0,0,0,0
+38-good-all.ndjson,14 variables,0,200bced82006e9351ad58921ff5467d54def92d98f3a7c1393fee5f6c0ae1615,0,0,0,0,0,0,0,0,0,0
+38-good-none.ndjson,14 variables,0,bc5e1237a233fb45cb1154a03b0cb3676b44d934e8390b1e72c36fe0040164f1,0,0,0,0,0,0,0,0,0,0
+39-good-all.ndjson,"14 variables, inside",0,ddd2c7c47c5822b1bffa2d8a0feaf6ca06d056e3d1589ca4da25fc5233e8f3c5,0,0,0,0,0,0,0,0,0,0
+39-good-none.ndjson,"14 variables, inside",0,f896e50a29cdec5ce46e97715a886ad93b14c49346cf3f9a5ac94f64ce3bc212,0,0,0,0,0,0,0,0,0,0
+40-good-all.ndjson,20 variables,0,1e2e40a76ee188939636046bf4fe328c2ffd5714c5eeac1115d95d926c1fd8b7,0,0,0,0,0,0,0,0,0,0
+40-good-none.ndjson,20 variables,0,3f9fb595100a45c991cb02f9bf72fe1e6a2b5b2f79a1eb987755ad4adf388ee5,0,0,0,0,0,0,0,0,0,0
+41-good-all.ndjson,"20 variables, inside",0,1cfefd18a12acb5428311bd6f6d3ce0d467181463a05c0dc400ed48c0c466136,0,0,0,0,0,0,0,0,0,0
+41-good-none.ndjson,"20 variables, inside",0,1b962b4a21b3521dffa11e7a4acccd058592faf3999452fdedd1e71b244c0261,0,0,0,0,0,0,0,0,0,0
+42-good-all.ndjson,30 variables,0,dee3716c2c674c69d2d70c6bd9ea61c464f8d25a482d48e38cb3305f1b40ac67,0,0,0,0,0,0,0,0,0,0
+42-good-none.ndjson,30 variables,0,512090f0768dd2d343c9489458809260c8ee2ff060f855aa59272ddeee2fc5f0,0,0,0,0,0,0,0,0,0,0
+43-good-all.ndjson,"30 variables, inside",0,7d15485a197ad912ad0b0c069db31492cd40d5f049bc7721f4683912fd8bd1c9,0,0,0,0,0,0,0,0,0,0
+43-good-none.ndjson,"30 variables, inside",0,3ea073f0aa11ce71489089eacb24059b77f54a99ebd62c4a069e0cc810818c28,0,0,0,0,0,0,0,0,0,0
+44-good-all.ndjson,70 variables,0,c16d39d55c2fe404da841e55100a2da9aed0df9f959f439b112441446017e623,0,0,0,0,0,0,0,0,0,0
+44-good-none.ndjson,70 variables,0,769ad6bd55111a7e706937261d71fce28ab7b61e2a097ec24a252095c08f5636,0,0,0,0,0,0,0,0,0,0
+45-good-all.ndjson,"70 variables, inside",0,87e5ab52ac2f809a6b354df860107626da26f7c5e78aa6b64cd5b8523481d913,0,0,0,0,0,0,0,0,0,0
+45-good-none.ndjson,"70 variables, inside",0,cdb8d744a1b06d7383f24938fcb1399db692bc1276ad70ca60e071975b2dc9cf,0,0,0,0,0,0,0,0,0,0
+01-bad-all.ndjson,unused argument,1,583d9d1e22cb000fc2edccbfc26c07e914021175e6ef869a12f75ccb56275a76,1,1,1,1,1,1,0,1,1,1
+01-bad-none.ndjson,unused argument,1,c8dd5ebde94ad802d27c40c01c8c9e331fc5e20f9b4057d70307aa6a78369228,1,1,1,1,1,1,1,1,1,1
+01-bad-only1.ndjson,unused argument,1,3ed42679808d5ecf9720f1e736cce4bb260fd294c4bab04726362406a02e4838,1,1,1,1,1,1,0,1,1,1
+01-bad-only2.ndjson,unused argument,1,c662d25764ff4d6c2e5e9efb59bbeb82040b4d64210ffe2bc38003867ecd6e76,1,1,1,1,1,1,1,1,1,1
+01-bad-only3.ndjson,unused argument,1,3124def9019b123ec09f45a6283dba8fc18362d1ee7caaba4a0522616d34cb06,1,1,1,1,1,1,1,1,1,1
+01-bad-only4.ndjson,unused argument,1,ffeb57803dcc6ff36ce710c20f237bc310cae11cec3472875e9a170539bef647,1,1,1,1,1,1,1,1,1,1
+01-bad-only5.ndjson,unused argument,1,11350574ad0efe8e9d0304e75c75f2cee15fa4b512eb889e6ee53ed3753d08b0,1,1,1,1,1,1,1,1,1,1
+02-bad-all.ndjson,"unused argument, inside",1,9f2b1c647add55cd991df4b2e1536e669029c1e539fe3d826024e554263fb637,1,1,1,1,1,1,0,1,1,1
+02-bad-none.ndjson,"unused argument, inside",1,0eb620fcb8d4a68b862064930ce413e3d8659d24e136dfd860ba6d2dabf49d66,1,1,1,1,1,1,1,1,1,1
+03-bad-all.ndjson,"unused argument, twice inside",1,dd3c79b932cfae3fcf207fe55e20405c00f883209cf929537fdcd20e30135ffb,1,1,1,1,1,1,0,1,1,1
+03-bad-none.ndjson,"unused argument, twice inside",1,dd42d28ab6f8c9730e23af3bd2f755b50c4a3c411b899d96e69ca76dd1933b5c,1,1,1,1,1,1,1,1,1,1
+04-bad-all.ndjson,"unused argument, second",1,a4c37b4a1281c02b9a1cdaedb9eda926dbf0740d443f64153d4c7dc6db52089b,1,1,1,1,1,1,0,1,1,1
+04-bad-none.ndjson,"unused argument, second",1,70c1f16437d6985ed2f277d78b0f3da4661c39d44a8600552720e0f69eb35c93,1,1,1,1,1,1,1,1,1,1
+05-bad-all.ndjson,type of an unused variable,1,deea18c139ddb236f30a03f0a5cc186385d77a4baa8bc25f1e5d64f63d141498,1,1,1,1,1,1,0,1,1,1
+05-bad-none.ndjson,type of an unused variable,1,44e94a40394d759c0b194cb0ec5fcf71d6c372548e8c68186a8b5ca11f22c8a7,1,1,1,1,1,1,1,1,1,1
+06-bad-all.ndjson,let function,1,4a9c0ad7e42692fa60ace61e097103e3a6307fcfae27d4ab857e6e1003e8fac4,1,1,1,1,1,1,0,1,1,1
+06-bad-none.ndjson,let function,1,2bf0023e360ef2ad75b001cc68008eab831bdaac0b64241ae2e21a2fac1b2276,1,1,1,1,1,1,1,1,1,1
+07-bad-all.ndjson,"let function, inside",1,5e5f2f941bb25ee4973764c8972925deaac536b1c9e11ccecfd2bee83e70869f,1,1,1,1,1,1,0,1,1,1
+07-bad-none.ndjson,"let function, inside",1,a112e45be273ca22c273d54b96e5972d73744bfe75a6135395bdf9ab46c18911,1,1,1,1,1,1,1,1,1,1
+08-bad-all.ndjson,"let function, let outside",1,abf458f3b48fc625c8f7c9faf337f9a3a31fd00ed6684a71e01a7079e6d3c252,1,1,1,1,1,1,0,1,1,1
+08-bad-none.ndjson,"let function, let outside",1,2939daf9d2b83e7eb1a00ae6020f86f8b654647dc5b2f606f877973bb447fe43,1,1,1,1,1,1,1,1,1,1
+09-bad-all.ndjson,unused let,1,627bdd2384c8f12660d77ad8ebf4f83c2c216ae4b28373f4c2abae8aeeacbdad,1,1,1,1,1,1,1,1,1,1
+09-bad-none.ndjson,unused let,1,8413d31f8d2d1d379b4ce052c9f37be434ffb89d277a0e5d467aaaf4655d8f57,1,1,1,1,1,1,1,1,1,1
+10-bad-all.ndjson,"unused let, inside",1,2d0b7274dc44f6ac39013615bae26adab1bc8e4f1240b8ef7faecdc6ec9a2015,1,1,1,1,1,1,1,1,1,1
+10-bad-none.ndjson,"unused let, inside",1,6b21172657f1b23a85b88fe6a9a719a5e7340efc58a4e30e510796daae6efd70,1,1,1,1,1,1,1,1,1,1
+11-bad-all.ndjson,type of a let,1,b8c1aa079059cc69ac27f83bd4068de09b5a3a52d66781375d6db6280a2ad3aa,1,1,1,1,1,1,1,1,1,1
+11-bad-none.ndjson,type of a let,1,099019b05ef41f9a51fd52a1fa2bce71adecd0f2e14d0802c4522f76f2729e65,1,1,1,1,1,1,1,1,1,1
+12-bad-all.ndjson,type of a used let,1,8761ea873e893f1a442aa6d62cd6c3b3cbd266a4db461b2ca6995b6b92cd3b85,1,1,1,1,1,1,1,1,1,1
+12-bad-none.ndjson,type of a used let,1,c9b0c834435c1f968c327092120b6377c569af5fa37443907043eb64e5df4326,1,1,1,1,1,1,1,1,1,1
+13-bad-all.ndjson,field of a constructor,1,b77967f7f77694902d5910476565b2ca93e80f053850259892c11036f14d70c1,1,1,1,1,1,1,0,1,1,1
+13-bad-none.ndjson,field of a constructor,1,cf441b3a928402580fc75c50e108c7564378f2382c100aceac52e78131408971,1,1,1,1,1,1,1,1,1,1
+14-bad-all.ndjson,second field of a constructor,1,a8088404da8603900f441bcd0b9aab778733378aeddb4d351980b9dee3e64470,1,1,1,1,1,1,0,1,1,1
+14-bad-none.ndjson,second field of a constructor,1,cf85fb56033fad934900fbd5214b5996d423426419dd5de8bde06923d3ecba78,1,1,1,1,1,1,1,1,1,1
+15-bad-all.ndjson,"field, inside",1,cdfb31b5ba7dd1f4f90b5df91eb712a6a41f2e5371a097b907e3ba84fd3d92dd,1,1,1,1,1,1,0,1,1,1
+15-bad-none.ndjson,"field, inside",1,59e646bd54c859280b95121fa5b7f7b5256585f568d43ac32a4958ead3b65287,1,1,1,1,1,1,1,1,1,1
+16-bad-all.ndjson,field of a let function,1,d0b70f0f9ff9741bc5938c6f88e1c31e2ea098ad1cd53f8c5db7effbe82b49d4,1,1,1,1,1,1,0,1,1,1
+16-bad-none.ndjson,field of a let function,1,fc404c37579c14ffd0d2f8e26065cddbf77d428524a1796f2ac89f796d07b9a4,1,1,1,1,1,1,1,1,1,1
+17-bad-all.ndjson,domain,1,8cefc4ff5514f957ed10dcaffb785e46fac1cb45b4621a9b2e05324e9f516860,1,1,1,1,1,1,0,1,1,1
+17-bad-none.ndjson,domain,1,2cc8dd08f7898a22b6228dcca38afc57b4b1005ec37c06023d3965e7e8be2926,1,1,1,1,1,1,0,1,1,1
+18-bad-all.ndjson,"domain, second",1,2e69a237d2a092a89d173ea2e45368cde96a5e7c9d98bbdce7716995085ebf63,1,1,1,1,1,1,0,1,1,1
+18-bad-none.ndjson,"domain, second",1,e451e2a3f84f9b486b6ca024a87b4b2ba9e5d5d9631c38acce45b724b073d35a,1,1,1,1,1,1,0,1,1,1
+19-bad-all.ndjson,domain by a let function,1,72577865cb63377a59fae6ce9629c03d42444a3adbbe1004522e8a646a31e307,1,1,1,1,1,1,0,1,1,1
+19-bad-none.ndjson,domain by a let function,1,c7b025c7b01fbda9361c8bcaa45eed9bb972f60eb0410c06782cef1ea79353fc,1,1,1,1,1,1,0,1,1,1
+20-bad-all.ndjson,domain with a let,1,bf3c90cd48d286d32c766e634892fa8bd166d67d13cb22ea944257d0c88c9be0,1,1,1,1,1,1,1,1,1,1
+20-bad-none.ndjson,domain with a let,1,6ef2fc01218e376536e60af6eed8ccee4e3e4b4921173c06d62fbaaffc20cd04,1,1,1,1,1,1,1,1,1,1
+21-bad-all.ndjson,domain of an argument,1,533cde1081ae8d6abff7a2f21be35297ea7b82b842aac1f2de32596f88d04895,1,1,1,1,1,1,0,1,1,1
+21-bad-none.ndjson,domain of an argument,1,8d5d083c18c9dd7788efa2c068e7582d85fa5f8e31c888dc145df105d92d853c,1,1,1,1,1,1,0,1,1,1
+22-bad-all.ndjson,function made by a function,1,50a47df78039204ed7bfc424cce4787212bb52cdb85cdf1df50aa2e16d60a427,1,1,1,1,1,1,0,1,1,1
+22-bad-none.ndjson,function made by a function,1,0571ec7483fabebcc7b68a9d7dde53e45904825f121f5b92a8b13fabeacbd908,1,1,1,1,1,1,1,1,1,1
+23-bad-all.ndjson,argument of a function's result,1,3ef654da1e1992fbcddaf4bc52fb6b614842b9cee71839efbd7efa3a6fdf0841,1,1,1,1,1,1,0,1,1,1
+23-bad-none.ndjson,argument of a function's result,1,3766894435c0ce6befc3e58217688abd6fd89f489e3def56746a6cf47b58a10f,1,1,1,1,1,1,1,1,1,1
+24-bad-all.ndjson,1 variables,1,77106177af2e1e5f8d1b73cb2b81f4f256adea1153c4b53f456940093a3d94ab,1,1,1,1,1,1,0,1,1,1
+24-bad-none.ndjson,1 variables,1,4149234c9841f562a55e763d4e158ca3f304dc03ee5d092252c6cf60910c6c79,1,1,1,1,1,1,1,1,1,1
+25-bad-all.ndjson,"1 variables, inside",1,6427d154a437da435f83c717dfd9becbe72443b4c409a58b448fab6f2b329f30,1,1,1,1,1,1,0,1,1,1
+25-bad-none.ndjson,"1 variables, inside",1,871912198350d41ebe5c9eaa741993a6855f3d8bf361f79e50c0414a4c940f51,1,1,1,1,1,1,1,1,1,1
+26-bad-all.ndjson,3 variables,1,8cb553cea7d60ed15cf33d03fa4ae2b326b4553c50e48b7af79a55be70a0ba5d,1,1,1,1,1,1,0,1,1,1
+26-bad-none.ndjson,3 variables,1,6d9081eb0a16474c622476c36f1ea80d3984791d6b3d8eed29bdfb6b1b5504fc,1,1,1,1,1,1,1,1,1,1
+27-bad-all.ndjson,"3 variables, inside",1,b313f8e55b857699c4c1b29d7a7395418940b7a52e300215335d966a288ace4b,1,1,1,1,1,1,0,1,1,1
+27-bad-none.ndjson,"3 variables, inside",1,8b6927221aaf71e317ae30829eed5fa5ca9fba4f9b2f66f0c816071824b77bd0,1,1,1,1,1,1,1,1,1,1
+28-bad-all.ndjson,5 variables,1,96a0995886ffb1c4a8cc663c1b77dafd9a0d1a2224afb46d18fff09833b0fdf7,1,1,1,1,1,1,0,1,1,1
+28-bad-none.ndjson,5 variables,1,2c843762e880759b3c8da39ea567948445cff0a1a7bee262fb407c250d4a2dbc,1,1,1,1,1,1,1,1,1,1
+29-bad-all.ndjson,"5 variables, inside",1,b6bb97d1dfe6932a9543fb637a7706464b9dee38e1da412fea1f809628e3a05c,1,1,1,1,1,1,0,1,1,1
+29-bad-none.ndjson,"5 variables, inside",1,5da7907f5ea2a3ba459407d6edf4f7421a704fcd336f7bd7dcd4e408c23fba6a,1,1,1,1,1,1,1,1,1,1
+30-bad-all.ndjson,6 variables,1,459b205d092b415a4721241885246749c85e9723469554c808e0a8e931f042d3,1,1,1,1,1,1,0,1,1,1
+30-bad-none.ndjson,6 variables,1,0cabc0b07e7a0e61b62227a46be33b9d5617e5392938901ee6b2b039815045b2,1,1,1,1,1,1,1,1,1,1
+31-bad-all.ndjson,"6 variables, inside",1,a666f958cd34e8019601f17a91c4fddd9786e4092660f85c14b5fd8611ced4f4,1,1,1,1,1,1,0,1,1,1
+31-bad-none.ndjson,"6 variables, inside",1,4a27e65d2674b3142016ec9561c79b1c90fd35500085d6447ba6b218be9d065f,1,1,1,1,1,1,1,1,1,1
+32-bad-all.ndjson,8 variables,1,6ac0f3050a2f792b6971e77f50b986f1a3c231e393d4b1a54b7779a3b4418493,1,1,1,1,1,1,0,1,1,1
+32-bad-none.ndjson,8 variables,1,d8191058621107a331de643ddddda3222961f51495c573c06cc08f06acb4a3a5,1,1,1,1,1,1,1,1,1,1
+33-bad-all.ndjson,"8 variables, inside",1,52ed8495629fdfd28e3d53933a4ecdf2c97dd289695d9fa7e94589de844ef233,1,1,1,1,1,1,0,1,1,1
+33-bad-none.ndjson,"8 variables, inside",1,fff55ff3f86468bb3aee929b8f931d09d9a51b98ac20e3b5d5fdadbb6a1b0753,1,1,1,1,1,1,1,1,1,1
+34-bad-all.ndjson,12 variables,1,ed2c1e6489e6edad746b5b5215ab724074397140f661d617308b8e092bc734ab,1,1,1,1,1,1,0,1,1,1
+34-bad-none.ndjson,12 variables,1,ad0601cbed9481f733d7647b0784fbd4d0e1a2e9d41d0b2386a2a97426da56ad,1,1,1,1,1,1,1,1,1,1
+35-bad-all.ndjson,"12 variables, inside",1,b4914b96cb10e142748b99591a4ac7fc8a46ce9efee21d06373046f7d81192ae,1,1,1,1,1,1,0,1,1,1
+35-bad-none.ndjson,"12 variables, inside",1,f2e74761f797092d1cf50110ecee21367204725c370c3c0675ab4db221e285e5,1,1,1,1,1,1,1,1,1,1
+36-bad-all.ndjson,13 variables,1,2dd45efaa9cd663257c6d26f89bf1770eca03ff5934565abb9bf049dad973c92,1,1,1,1,1,1,0,1,1,1
+36-bad-none.ndjson,13 variables,1,1a32d2910c29736d6dd303e7ed547bb17484108105ace7074d9bd41fb24fd55a,1,1,1,1,1,1,1,1,1,1
+37-bad-all.ndjson,"13 variables, inside",1,aa27129cd9f480e1a5fc397de7b20bb387438132e12f5e5a86bfa8cd79dd7e80,1,1,1,1,1,1,0,1,1,1
+37-bad-none.ndjson,"13 variables, inside",1,cebfaf59c16b0dafd66b7b698711165920b21cf33469dd386f0f9a642a8221d2,1,1,1,1,1,1,1,1,1,1
+38-bad-all.ndjson,14 variables,1,8a4ea17586bb904c463e757ca90c6157c0c376afad47b1e8ae9946278cad58a3,1,1,1,1,1,1,0,1,1,1
+38-bad-none.ndjson,14 variables,1,aea19f40c595c424f14582abfdc181ef3dedf46c8fc646ab8c49da07fd592ce8,1,1,1,1,1,1,1,1,1,1
+39-bad-all.ndjson,"14 variables, inside",1,1316696a70b59de7e5f96559e03604695553d2c3e51b7903aa0a92efca9e75c8,1,1,1,1,1,1,0,1,1,1
+39-bad-none.ndjson,"14 variables, inside",1,aed36cd4cc1ce18132f2465149a885a2b329880bc6ac06a138997088c2a476fa,1,1,1,1,1,1,1,1,1,1
+40-bad-all.ndjson,20 variables,1,5ab76994ba4f1a0fb7d1c6fd3f309652e40ccc93693738aa12d1f90a47b852a7,1,1,1,1,1,1,0,1,1,1
+40-bad-none.ndjson,20 variables,1,02d7ee4590bc55358a71bb02cdadf890a77d0cb9a37089503600b036e98a30b0,1,1,1,1,1,1,1,1,1,1
+41-bad-all.ndjson,"20 variables, inside",1,70c09a9709150fedd8da3483b53601742c57b9daa2d496678935ba6ec916321d,1,1,1,1,1,1,0,1,1,1
+41-bad-none.ndjson,"20 variables, inside",1,6fd5a756fed32f09700502573c7d78a086e1be03f49bfdad40368185b26faa58,1,1,1,1,1,1,1,1,1,1
+42-bad-all.ndjson,30 variables,1,93b88d93d843331142ef87dbc79c5a12d6dfc2894166c50a55d92e33c9e75ec0,1,1,1,1,1,1,0,1,1,1
+42-bad-none.ndjson,30 variables,1,403e96d8e615c6149df34e44db9ff568de8cbfbc7f94f9e89a8a3922545f36cf,1,1,1,1,1,1,1,1,1,1
+43-bad-all.ndjson,"30 variables, inside",1,16a798380021ca23746dc81493b47d509dc708d2cd1070d553632af8bb22d22d,1,1,1,1,1,1,0,1,1,1
+43-bad-none.ndjson,"30 variables, inside",1,b4b362c7a1e37b1f2348356ecf5e493cfad20bc39bb1cbc76db42fb20c8418fd,1,1,1,1,1,1,1,1,1,1
+44-bad-all.ndjson,70 variables,1,7cbf60b2a5b490d9569b8c9a3bc67ce4b6cdcb3418bbd45a120861cff9b7c603,1,1,1,1,1,1,0,1,1,1
+44-bad-none.ndjson,70 variables,1,2f8de3eaa49a9d59f080e91421fc2cd4526b77c4160444e766efaaa0bd37df06,1,1,1,1,1,1,1,1,1,1
+45-bad-all.ndjson,"70 variables, inside",1,079dad86dd5da375445360191a73de9c03052a96f3cb6dc9376d1a8066e024bc,1,1,1,1,1,1,0,1,1,1
+45-bad-none.ndjson,"70 variables, inside",1,a9ac8bc837dca3ee172dd280ef07c242782560168db801a13eab17a8d695daba,1,1,1,1,1,1,1,1,1,1

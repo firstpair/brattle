@@ -1,0 +1,9 @@
+round,compiler,seconds
+1,clang++,9.175711
+1,ftlc,0.198037
+2,ftlc,0.193934
+2,clang++,9.314758
+3,clang++,9.419969
+3,ftlc,0.228143
+4,ftlc,0.221470
+4,clang++,9.685845
