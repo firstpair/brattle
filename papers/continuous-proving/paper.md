@@ -49,13 +49,13 @@ After LeanOx, I built Vox, a Verified Ox (Caml) project. That was my last pre-PL
 
 Rox was an extension of Vox for Rattle. Where Vox is using raw AnTT to verify raw OxCaml, Rox is using Rattle in Rust dialect mode to prove raw Rust. I've abstracted the VSIX architecture as Grotto and made it TypeScript. At some point I found out that Vox had 15,000 lines of Python; when Rox reported something about its Python too, it already had 4,000 lines. I had agents replace all Python in Vox with OCaml and all Python in Rox with Rust, obviously. Answering how it got there, they told me nobody asked them not to do it. Now it's in AGENTS.md. Everything became smaller and faster too—apparently a full Python setup shipped within a VSIX before!
 
-Rattle did not have a package manager when it was released, and I created rat. There was no official registry either, so I built the den. And then they evolved to multilingual support of continuous proving. The difference with Rattle is that it ties proofs to code. A package, which I named scute, should be proven. A Rust crate can be proven in full or in part. The secret of success is realism. An all-or-nothing demand for proof would leave many, if not most, Rust crates unproven. But we can prove many, if not most, functions they provide. In the same way Vox is a pioneering approach to automatically deriving proofs for an existing, real language, Rox is the same for Rust, trying to prove as much as it can. It records each crate's state in the den. A roxified crate, one which Rox changed and proved in part or in full, is called a roxie. Similarly, an OPAM module that was proven in part or in full by Vox is a voxie.
+Rattle did not have a package manager when it was released, and I created rat. There was no official registry either, so I built the Den. And then they evolved to multilingual support of continuous proving. The difference with Rattle is that it ties proofs to code. A package, which I named scute, should be proven. A Rust crate can be proven in full or in part. The secret of success is realism. An all-or-nothing demand for proof would leave many, if not most, Rust crates unproven. But we can prove many, if not most, functions they provide. In the same way Vox is a pioneering approach to automatically deriving proofs for an existing, real language, Rox is the same for Rust, trying to prove as much as it can. We keep the reports for the crates we publish in the Den. A roxified crate, one which Rox changed and proved in part or in full, is called a roxie. Similarly, an OPAM module that was proven in part or in full by Vox is a voxie.
 
 Both Rattle and Blood are poised for enormously rapid development of the languages themselves and growth of the ecosystem around them. By the end of the first week of Blood, it's nearing 100M lines of code created with it, by my extrapolation. The cold start problem for a new language is solved. Even as the language evolves, agents can rebuild everything once a new version arrives.
 
-I've implemented four versions of Lean so far, and all four are on the Lean Kernel Arena. After the original LeanOx submission, which earned a respectable top-4 place on Mathlib, I added BLean, the Blood version, and Orleans, the Rattle version, with the multicore metric I care about being wall clock time for a real-world parallel system. Both were the first instances of their programming languages, so I had to upload the language icons! Since Rattle does not have an official logo yet, I sent our little rattlesnake with a scute taken out by a rat.
+We've built four implementations of Lean's kernel so far, and all four are on the Lean Kernel Arena. After the original LeanOx submission, which earned a respectable top-4 place on Mathlib, I added BLean, the Blood version, and Orleans, the Rattle version, with the multicore metric I care about being wall clock time for a real-world parallel system. Both were the first instances of their programming languages, so I had to upload the language icons! Since Rattle does not have an official logo yet, I sent our little rattlesnake with a scute taken out by a rat.
 
-The fourth is [PluPlu](https://github.com/firstpair/pluplu), our first checker in C++. We went back to the language of Lean's own kernel, with a new compiler called FTLC. On December 27, on Mathlib, PluPlu beat everybody. It took 7.46 seconds to check the whole of Mathlib. AITP, written in Rust, came in second at 8.50. Both used eight threads. Both got all 502 scored tests right. These are [the Arena's measurements](https://arena.lean-lang.org/), one run per checker. The Arena itself ranks by instructions, not by the clock, and there PluPlu is in tenth place. We have no proof of PluPlu's correctness, so keep Lean's own check. [My post](https://chief.sc/pluplu/) tells how it got there.
+The fourth is [PluPlu](https://github.com/firstpair/pluplu), our first checker in C++. We went back to the language of Lean's own kernel, with a new compiler called FTLC. On the early December 27 board, PluPlu finished Mathlib first. It took 7.46 seconds to check the whole of Mathlib. AITP, written in Rust, came in second at 8.50. Both used eight threads. Both got all 502 scored tests right. These are [the Arena's measurements](https://arena.lean-lang.org/), one run per checker. The Arena itself ranks by instructions, not by the clock, and there PluPlu was in tenth place on that board. We have no proof of PluPlu's correctness, so keep Lean's own check. [My post](https://chief.sc/pluplu/) tells how it got there.
 
 ::: {.beside}
 ![The Mir edition of *Starting with UNIX* by P. J. Brown.](art/starting-with-unix-mir.jpg){width=100% alt="The Russian edition's orange cover, with rows of red and yellow arrows pointing both ways."}
@@ -65,7 +65,7 @@ Some things will never change. One of the translations from the Mir Publishers w
 
 Since everything humans have programmed so far is in one or another programming language, and the nature of those languages has just been disrupted, all of software is poised to be dramatically rewritten or augmented in 2027. Agile teams can already replace everything with Rust, or if they are adventurous, startups, or both, in Blood or Rattle. Rattle is gathering a community of volunteers around it, and Blood accepts only issues. A lot will depend on how the OSS community validates these projects. Something like a Linux Foundation seal of approval would be required for enterprise adoption. But once the truth is out there, it's hard to fight it—a 10x smaller binary working 10x faster is in the cards. With RAM and compute prices skyrocketing, it's an offer many CFOs won't be able to refuse, and CIOs will have to adapt.
 
-Check out [rattle.fast](https://rattle.fast) and [blood.fast](https://blood.fast), the resource hubs for Rattle and Blood, for guides and getting started. Read more books at [First Pair](https://firstpair.org). Contribute to [the den](https://den.rattle.fast) with rat. Try [Rox](https://rattle.fast/rox) in VS Code, and enjoy the satisfaction of deriving a green checkmark.
+Check out [rattle.fast](https://rattle.fast) and [blood.fast](https://blood.fast), the resource hubs for Rattle and Blood, for guides and getting started. Read more books at [First Pair](https://firstpair.org). Contribute to [the Den](https://den.rattle.fast) with rat. Try [Rox](https://rattle.fast/rox) in VS Code, and enjoy the satisfaction of deriving a green checkmark.
 
 ```{=typst}
 #pagebreak(weak: true)
@@ -82,11 +82,11 @@ pub fn get(s: &[u8], i: usize) -> u8 {
 }
 ```
 
-Rattle, Anthropic's verified language, reads Rust too, and it proves that `get` never reads outside its slice. The proof is right. Yet build the same function with `cargo build --release`, call it with the largest `usize`, and it does read outside its slice. A program built by Rattle stops when an addition overflows. In Cargo's release build, `i + 1` wraps around to zero.
+Rattle, Anthropic's verified language, reads Rust too, and it proves that `get` never reads outside its slice. The proof is right. The build Rattle checked stops when an addition overflows. In our `cargo build --release` experiment, we called `get` with the largest `usize`. The sum `i + 1` wrapped around to zero and the program reached `get_unchecked` with an invalid index. That is undefined behavior. Our run printed 77, the byte just before the slice.
 
-Until 23 December 2026 our own registry would have marked such a crate "proved" and said no more. Now the den marks each crate that has unsafe code, and rat says which build the proof is about.
+Until 23 December 2026 our own registry would have marked such a crate "proved" and said no more. Now the Den marks each crate that has unsafe code, and rat says which build the proof is about.
 
-That correction is the subject of this paper. A proof is a claim about exact code, exact dependencies, an exact prover and an exact build. All four keep moving after the release, so somebody has to keep proving.
+That correction is the subject of this first paper. A proof establishes a particular claim for exact code, exact dependencies, an exact prover and an exact build. All four keep moving after the release, so somebody has to keep proving.
 
 The argument has five steps.
 
@@ -94,7 +94,9 @@ The argument has five steps.
 2. **New languages can now arrive whole.** Rattle and Blood were usable by coding agents on the day they appeared, and people came within weeks.
 3. **Rust will be carried over.** Rattle has a mode for Rust, and we built Rox to bring existing crates across.
 4. **CI/CD gets a third stage.** Continuous Proving accepts packages that are proved in part, says exactly which parts, and keeps improving them.
-5. **The registry has to remember.** We built a package manager, rat, and a registry, the den, to track what is proved, by which prover, against which versions, and since when.
+5. **The registry has to remember.** We built a package manager, rat, and a registry, the Den, to track what is proved, by which prover, against which versions, and since when.
+
+In [Part II](https://firstpair.org/books/continuous-proving-ii/) we put the people, the agents and four checkers to work on the same mistake. We finish both papers at the keyboard. Here I describe what I want Rox to do for us. There we try what we have built.
 
 ## Recommendation
 
@@ -145,7 +147,7 @@ So the veterans are a small group so far, and the crowd comes from TypeScript. F
 
 ## New doesn't mean verified
 
-Rattle proves its contracts, down to the bytes of the program. Blood has contracts too, written `requires` and `ensures`, but it checks them while the program runs. Its compiler proves some overflow and bounds checks in advance, and its test library can check a small model completely.
+A successful proof of a complete Rattle build can take its contracts down to the bytes of the program. Blood has contracts too, written `requires` and `ensures`, but it checks them while the program runs. Its compiler proves some overflow and bounds checks in advance, and its test library can check a small model completely.
 
 We planted six small bugs in the same functions in both languages [16]. Rattle's prover refused all six, and Blood built all six. Blood was also faster in every speed test. We chose the contest, and proof is Rattle's home ground, so take it as an illustration.
 
@@ -153,20 +155,20 @@ Both are harbingers. Rattle demonstrates that verification can be built in. Bloo
 
 # Rust gets carried over
 
-Nobody will rewrite every Rust crate by hand, and nobody has to. Rattle has a mode for Rust. In it an ordinary Rust file gets a proof of memory safety with no contracts written. Overflow and bad indices stop the program. What this proves is that the code has no undefined behavior. It doesn't prove that the answer is right.
+Nobody will rewrite every Rust crate by hand, and nobody has to. Rattle has a mode for Rust. For the Rust it accepts, Rattle can prove memory safety without a handwritten contract. Overflow and bad indices stop the program. What this proves is that the code has no undefined behavior. It doesn't prove that the answer is right.
 
 Real crates resist. They use procedural macros, unions, and generic code that Rattle can't read yet. So we built Rox. It takes a crate function by function and says which are safe, which can't panic, and which it couldn't settle. Where something small stands in the way, it makes a changed copy, which we call a *roxie*. The copy's page lists each change with its reason.
 
-On 26 December 2026 the den held 290 Rust crates. Rattle had proved 192 of them to be free of undefined behavior, in the build it was proved for. Of the others, 95 are on our public list of open work. In 82 of those, at least half of the functions have an answer, and the numbers grow:
+On 26 December 2026 the Den held 290 Rust crates. Rattle had proved 192 of them to be free of undefined behavior, in the build it was proved for. Of the others, 95 are on our public list of open work. In 82 of those, at least half of the functions have an answer, as the figures for the 26th show.
 
-| Crate | When it came in | Now |
+| Crate | When it came in | 26 December |
 | --- | ---: | ---: |
-| percent-encoding | 24 of 26 | all proved |
+| percent-encoding | 24 of 26 | all safe in the changed copy |
 | hashbrown | 107 of 691 | 615 of 698 |
 | libm | 50 of 270 | 269 of 277 |
 | bytes | 53 of 457 | 273 of 457 |
 
-The numbers count functions with an answer: safe, or safe if the parts that Rox set aside are. That is no proof of the whole crate, and the den says so. But hashbrown is the hash table inside Rust's own standard library, and it would be absurd to file it under "not proved" and stop looking.
+The numbers count functions with an answer about safety. Some answers depend on the parts Rox set aside. A function in the first row can be safe and still have an open question about panic. That is no proof of the whole crate, and the Den says so. But hashbrown is the hash table inside Rust's own standard library, and it would be absurd to file it under "not proved" and stop looking.
 
 # Proof is not black and white, and it doesn't stand still
 
@@ -190,9 +192,33 @@ Hence the practice this paper is named for.
 
 > **Continuous Proving** accepts packages that are proved in part, says exactly which parts, and runs a process that keeps improving them. Whatever is already proved, it proves again when something underneath moves.
 
-CI tests it. CD ships it. CP keeps proving it. The first two finish their work at the release, and the third starts there.
+CI tests it. CD ships it. CP keeps proving it. The work can start on the first edit and follow a release for as long as anybody uses it.
 
 ![After the release, the work goes round: the record shows what is open, the most useful part is tried next, and only what the prover accepts gets into the record.](art/loop.svg){width=74%}
+
+## Four ways to earn a yes
+
+I like a race. So I took four implementations of Lean's kernel to the same starting line. All four had to read the same mathematical library and check its proofs. Then I wanted to know how much I could infer from a finish. These four books on First Pair's [Formal Verification shelf](https://firstpair.org/#library-shelf-formal-verification) each have a story about what a successful check can hide.
+
+::: {.casebooks}
+[![Cover of The LeanOx Guide](../house/books/leanox.jpg){width=54%}\
+**The LeanOx Guide** · OxCaml](https://firstpair.org/books/leanox/)
+
+[![Cover of BLean](../house/books/blean.jpg){width=54%}\
+**BLean** · Blood](https://firstpair.org/books/blean/)
+
+[![Cover of Orleans](../house/books/orleans.jpg){width=54%}\
+**Orleans** · Rattle](https://firstpair.org/books/orleans/)
+
+[![Cover of PluPlu](../house/books/pluplu.jpg){width=54%}\
+**PluPlu** · C++](https://firstpair.org/books/pluplu/)
+:::
+
+Start with [the addition in *The LeanOx Guide*](https://firstpair.org/read/leanox/chapters/chapter-006.html#an-addition-that-forgets). Somebody has defined `Nat.add a b` to return `a`. Ask for zero plus one. By the definition you get zero. By a machine shortcut for the name `Nat.add` you get one. Before a checker can take the shortcut it owes us a check on the definition.
+
+Now try [boarding the ferry in *BLean*](https://firstpair.org/read/blean/chapters/chapter-018.html#all-the-cases-of-what). Blood, Rattle and Lean agreed about who boarded and how many seats remained for all 65,536 pairs of bytes. I can say “all” with a straight face. My next word had better be “bytes.” A theorem about natural numbers has a different reach.
+
+A registry ought to make those distinctions as easy to find as the finishing times. Two more surprises from *Orleans* and *PluPlu* tell us what it will have to keep.
 
 # Build tools become proof-aware
 
@@ -202,11 +228,11 @@ rat is our package manager. It asks those questions today.
 
 - **Contracts decide version numbers.** `rat publish` compares what a package requires and ensures with its last release. It refuses a number that is too small for the change.
 - **Unproved parts need permission.** A package that does input or output, calls foreign code, assumes axioms or skips proofs is refused until your project allows it, however deep in the tree it is.
-- **Proofs are checked against your versions.** `rat prove` uses the exact versions in your lock file, and not those that the author had.
+- **Proofs are checked against your versions.** `rat prove` uses the exact versions in your lock file, even when they differ from the author’s.
 
 # The registry remembers
 
-No build tool can know what happened to a package last night. That is a registry's job, and the den does it.
+No build tool can know what happened to a package last night. That is a registry's job, and the Den does it.
 
 - **It proves its releases again.** A nightly job starts from nothing and takes the newest versions below each package. The first full run, on 26 December, proved all 27 releases of Rattle packages in 14 minutes on one machine.
 - **Failure and silence are different.** Running out of time is recorded as no answer. A failure is recorded as a failure, and nobody can take it back unseen, because the signed record only grows.
@@ -225,11 +251,11 @@ This is one entry from the public record:
 }]
 ```
 
-As far as we know, the den is the first proving registry for more than one language: packages for Rattle and Blood, and Rust crates. They share one signed list, so a change to any of them has to pass the checks of the whole den. They don't share a vocabulary they haven't earned. A Blood page says how many safety checks were proved in advance, and that the contracts are only checked while the program runs. It doesn't call the package "proved". The [Blood shelf](https://den.blood.fast) opened on 26 December 2026 with one package.
+As far as we know, the Den is the first proving registry for more than one language: packages for Rattle and Blood, and Rust crates. They share one signed list, so a change to any of them has to pass the checks of the whole den. They don't share a vocabulary they haven't earned. A Blood page says how many safety checks were proved in advance, and that the contracts are only checked while the program runs. It doesn't call the package "proved". The [Blood shelf](https://den.blood.fast) opened on 26 December 2026 with one package.
 
 # The design ahead
 
-What follows is where we want to take this. Most of it isn't built. Each part starts from what the den does now.
+What follows is where we want to take this. Most of it isn't built. Each part starts from what the Den does now.
 
 ## Give every proof an address
 
@@ -248,13 +274,15 @@ Today's record names the package, the versions, the prover and the result. The c
 }
 ```
 
+In [*Orleans* we built the same executable three times](https://firstpair.org/read/orleans/chapters/chapter-013.html#a-job-for-the-build-system). The bytes agreed. What a caller could prove about the arithmetic library changed. A condition that mattered to the proof had no work to do in the executable. I want to be able to find both the program I ran and the promise I relied on.
+
 rat already prints the build settings that a proof needs. With an address, any tool could compare them with yours. The function at the start of this paper would then be flagged in an ordinary Cargo release, and nobody would have to read a footnote.
 
 ## Let anyone bring a proof
 
 Taking a stranger's code means trusting the stranger. Taking a stranger's proof doesn't, as long as you read the claim and trust the checker. George Necula built proof-carrying code on this in the 1990s [17]. We know of no package registry that uses it. They tie the proof to the author's release.
 
-We want to separate them. A release stays fixed, byte for byte, while evidence about it keeps arriving. A student, a rival or a swarm of agents could send a proof about a function that was published three years ago. It would come as a layer that may add proofs and may not touch code or contracts. The den would check it, and record it under the sender's name. Everybody who uses that release would know more about it, without upgrading anything.
+We want to separate them. A release stays fixed, byte for byte, while evidence about it keeps arriving. A student, a rival or a swarm of agents could send a proof about a function that was published three years ago. It would come as a layer that may add proofs and may not touch code or contracts. The Den would check it, and record it under the sender's name. Everybody who uses that release would know more about it, without upgrading anything.
 
 Open source learned to accept code from strangers by reviewing it. Proofs can scale further, since the review is mechanical.
 
@@ -284,13 +312,13 @@ on-loss  = "stop"        # a dependency that loses a proof
 
 ## Turn version numbers into theorems
 
-A new release is compatible if every caller that kept to the old contract is still fine. In logic: the old requirement implies the new one, and the new promise implies the old one. Barbara Liskov and Jeannette Wing described this rule for subtypes in 1994 [19].
+For the promises we can express in a contract, a new release is compatible if every caller that kept to the old contract is still fine. In logic: the old requirement implies the new one, and the new promise implies the old one. Barbara Liskov and Jeannette Wing described this rule for subtypes in 1994 [19].
 
-rat compares contracts as text today, and calls a renamed parameter a breaking change. The next step is to hand the implication to the prover. If it finds a proof, the release is a minor one. If it doesn't, the release is a major one, however harmless it looks to its author. Then semantic versioning stops being a promise between strangers.
+rat compares contracts as text today, and calls a renamed parameter a breaking change. The next step is to hand the implication to the prover. A proof would justify keeping the major version for that change. If the prover gives up, the author can supply a proof or take the conservative way out and change the major version.
 
 ## Spend the night where it counts
 
-There will always be more open claims than hours. The den can rank them by how many packages rely on a function, by what that function can touch, and by what a proof is likely to cost. An unproved function inside a hash table that half the ecosystem uses comes before a proof about a color picker.
+There will always be more open claims than hours. The Den can rank them by how many packages rely on a function, by what that function can touch, and by what a proof is likely to cost. An unproved function inside a hash table that half the ecosystem uses comes before a proof about a color picker.
 
 The ranked list should be public, so that people and agents can claim an item and work on it. We already publish a first version for the Rust crates: 11,111 functions, of which 8,401 have an answer, and what stands in the way of each crate.
 
@@ -300,7 +328,9 @@ Provers have bugs. Rattle calls itself a research preview, and it isn't audited.
 
 A registry with addresses can answer within minutes. It marks those claims as under review, puts them at the front of the queue, and tells the projects that asked to know. Carmakers call this a recall. It takes a list of who drives what, and for proofs we know of nobody who keeps one.
 
-A second, independent prover makes recalls rarer. When two agree, the claim is stronger. When they disagree, that is news, and the record should show both. The den can already store another prover's results under that prover's name.
+In [*PluPlu* an unused definition](https://firstpair.org/read/pluplu/chapters/chapter-007.html#a-definition-with-no-customers) made an experimental checker accept a bad proof. Remove the definition and the checker caught the error. A recall that asked for just the offending theorem would have come back clean.
+
+Keep a second checker's answer under its own name. The Den already has room for that. Also keep the input each one saw, in order. Two checkers can inherit the same mistake, especially when their authors read one another's code. [Part II](https://firstpair.org/books/continuous-proving-ii/) follows that unused definition through ten builds.
 
 ## Carry a contract across a language border
 
@@ -334,7 +364,7 @@ A proof answers the question that was asked. If the contract is wrong, the progr
 
 Every proof ends somewhere. Rattle's end at a model of the processor and of Linux, whose match with the real ones is tested and not proved. Its authors warn against using it to verify hostile code [12]. A registry that accepts proofs from strangers therefore needs sealed machines, and in time a second checker.
 
-Our own practice is young. The den has one signing key and one keeper. It still asks Rattle packages to be proved whole, and takes only Rust crates and Blood packages in part. The nightly job covers the Rattle packages, and not yet the crates or Blood. It proves things again, and the improving is done by Rox and by people. The first full run was on 26 December. The den checks a package's theorems, while Rattle's final verdict on an executable takes Rattle's own complete build.
+Our own practice is young. The Den has one signing key and one keeper. It still asks Rattle packages to be proved whole, and takes only Rust crates and Blood packages in part. The nightly job covers the Rattle packages, and not yet the crates or Blood. It proves things again, and the improving is done by Rox and by people. Those are the limits of the 26 December run. The Den checks a package's theorems, while Rattle's final verdict on an executable takes Rattle's own complete build.
 
 # Others on this road
 
@@ -350,7 +380,38 @@ What we add is to put this in one registry for several languages, to take ordina
 4. **Keep the record** next to the code, with the prover, the versions and the build. Never delete a failure.
 5. **Ask your suppliers** three questions: What is proved? With which prover? When did you last check?
 
-Tests became normal when they became cheap and ran by themselves on every change. Proofs are getting there now. The teams that start early will have what no later effort can buy them: a long, unbroken record of what they knew about their software, and since when.
+```{=typst}
+#pagebreak(weak: true)
+```
+
+# What I want Rox to do
+
+Go back to `get`. It is Monday morning. I open the Rust file in VS Code and click the green check mark. I want [Rox](https://firstpair.org/books/rox/) to ask me a rather personal question. *Which program did you ship?*
+
+I want Rox to drive rat, our package manager, and put the Den, our registry, within reach of the line I am reading. Give the agent working overnight the same questions and answers at the command line. I would have Rox keep three things apart on my screen.
+
+**What did I approve?** Show me the promise I accepted and the one in the edit I haven't saved. For `get` I want a byte when the index fits and zero otherwise. If the agent proposes to require a smaller index, show me one caller that loses the right to make its call. Let the agent propose the change. Leave the decision with me.
+
+**What did we prove?** I approved an answer about a byte. The proof at the beginning of this paper covers a read within bounds. A wonderfully fast implementation that always returns zero would pass that test. Put the missing claim next to the proved one. That is a job I can give the agent.
+
+**Does it hold here?** Have rat read my lock file. Ask the Den what it checked at publication and what happened overnight with newer dependencies. Check my build separately. For this very function I want to see the addition that wraps in the release I shipped. If last night's check failed and this morning's timed out, show me both.
+
+Here is the patch I would like back.
+
+```rust
+pub fn get(s: &[u8], i: usize) -> u8 {
+    if i >= s.len() { return 0; }
+    s[i]
+}
+```
+
+There is no longer an addition to overflow. Try the largest index again. Now try a one-byte slice containing `77` at index zero. That second call catches the implementation that always returns zero.
+
+My mother used to bring home the cards she had to read. I want to come to work and find the two calls, the changed line and the promise waiting for me in Rox. The agent can have the night. Give me that minute in the morning.
+
+```{=typst}
+#pagebreak(weak: true)
+```
 
 # Sources and method
 
@@ -367,7 +428,7 @@ Tests became normal when they became cheap and ran by themselves on every change
 11. Anomaly, [Blood](https://github.com/anomalyco/blood). Its instructions for agents are in `skills/blood`.
 12. Anthropic, [Rattle](https://github.com/anthropics/rattle). Its instructions for agents are in `skills`, and its limits are in the README.
 13. Our count, 26 December 2026. We took the GitHub links in [awesome-blood](https://github.com/kulterryan/awesome-blood), kept the repositories made since 7 November that aren't forks, and looked at the main language of each owner's first 60 repositories made before November. The [script and the totals](https://github.com/firstpair/brattle/tree/main/papers/continuous-proving/evidence) are with this paper. They name nobody.
-14. [rattlebell](https://rattlebell.com), [rattlery](https://rattlery.dev), [the den](https://den.rattle.fast) and the [Rattle Foundation](https://github.com/rattle-foundation).
+14. [rattlebell](https://rattlebell.com), [rattlery](https://rattlery.dev), [the Den](https://den.rattle.fast) and the [Rattle Foundation](https://github.com/rattle-foundation).
 15. [Kit Langton on GitHub](https://github.com/kitlangton?tab=repositories): for example [neotype](https://github.com/kitlangton/neotype) for Scala, and [effect-solutions](https://github.com/kitlangton/effect-solutions) for Effect.
 16. [Blood and Rattle, measured](https://rattle.fast/benchmarks), 24 December 2026, with the bugs, the timings and the caveats.
 17. George Necula, [Proof-Carrying Code](https://www.cs.cmu.edu/~fox/foxnet/papers/necula-popl97.abstract), 1997.
@@ -378,8 +439,8 @@ Tests became normal when they became cheap and ran by themselves on every change
 22. Andrey Chudnov and others, [Continuous Formal Verification of Amazon s2n](https://link.springer.com/chapter/10.1007/978-3-319-96142-2_26), 2018.
 23. Peter O'Hearn, [Continuous Reasoning: Scaling the Impact of Formal Methods](https://ai.meta.com/research/publications/continuous-reasoning-scaling-the-impact-of-formal-methods/), 2018.
 
-The den's numbers are those of its signed list 32, of 26 December 2026. [rat](https://github.com/querygraph/rat), [Rox](https://github.com/querygraph/rox) and the [rules of the den](https://github.com/querygraph/den) are public. The author makes all three.
+The Den's package counts come from its signed list 32, of 26 December 2026. [rat](https://github.com/querygraph/rat), [Rox](https://github.com/querygraph/rox) and the [rules of the Den](https://github.com/querygraph/den) are public. The author makes all three.
 
-The two book covers in the preface belong to their publishers, and the photograph of the BESM-6 is from the [Science Museum Group Collection](https://collection.sciencemuseumgroup.org.uk/objects/co8357980/besm-6-supercomputer-1968-1987), under the license in its caption. The story of the meanders first appeared in [How many ways can a river cross a road?](https://chief.sc/arnold-meanders/)
+The four checker covers and their linked chapters are from First Pair Press. The two book covers in the preface belong to their publishers, and the photograph of the BESM-6 is from the [Science Museum Group Collection](https://collection.sciencemuseumgroup.org.uk/objects/co8357980/besm-6-supercomputer-1968-1987), under the license in its caption. The story of the meanders first appeared in [How many ways can a river cross a road?](https://chief.sc/arnold-meanders/)
 
-The preface is my own. I wrote the rest with Claude Opus 5.6, which also counted the projects and read the sources.
+I wrote the preface and worked with Claude Opus 5.6 on the paper, including the count of projects and the reading of sources. Astra helped revise this edition alongside Part II.

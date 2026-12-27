@@ -1,7 +1,7 @@
 # Continuous Proving on First Pair
 
 slug: continuous-proving
-shelf: programming, querygraph
+shelf: formal-verification, programming, querygraph
 default_edition: full
 
 This repository owns the text, the art and the evidence. First Pair owns the builder, the catalog and the uploads. Read `~/src/firstpair/AGENTS.md` before you publish.
@@ -24,9 +24,9 @@ publish_paper() {
     --title "Continuous Proving" \
     --kicker "White Paper" \
     --accent "#ad3826" --lang en \
-    --description "A proof is about exact code, exact dependencies, an exact prover and an exact build, and all four keep moving. This white paper argues that software has turned toward formal verification for good, and designs the third stage of CI/CD, with a registry that remembers what is proved and since when." \
+    --description "What happens to a proof after the program ships? A Rust function, four Lean checkers and a registry that remembers show why CI/CD needs Continuous Proving and what Rox should do for people and agents." \
     --source "https://github.com/firstpair/brattle/tree/main/papers/continuous-proving" \
-    --tags "Formal verification,CI/CD,Rattle,Blood,Rust,rat,Den" "$@"
+    --tags "Formal verification,CI/CD,Rattle,Blood,Rust,rat,Den,Lean,Rox,Continuous Proving" "$@"
 }
 publish_paper --dry-run --no-build --no-deploy --no-icloud --no-smoke
 publish_paper --no-deploy

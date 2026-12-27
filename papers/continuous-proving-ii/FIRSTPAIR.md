@@ -1,20 +1,18 @@
 # Continuous Proving II on First Pair
 
 slug: continuous-proving-ii
-shelf: programming, querygraph
+shelf: formal-verification, programming, querygraph
 default_edition: full
 
 ## Ownership
 
 This repository owns the text, the art and the evidence. First Pair owns the builder, the catalog and the uploads. Read `~/src/firstpair/AGENTS.md` before you publish.
 
-The cover plots the 45 invalid examples from the replay experiment. Each gold dot is a false acceptance by the experimental build named in the chart. To regenerate from the repository root, use the series template with the paper's cover dimensions.
+The cover and banner are the supplied `continuous-proving-ii-cover.png` and `continuous-proving-ii-headboard.png` from the Art folder. The chart in the text plots the 45 invalid examples from the replay experiment. Each gold dot is a false acceptance by the experimental build named in the chart. To regenerate the chart from this repository's root, run
 
 ```sh
 paper=papers/continuous-proving-ii
-typst compile --root "$paper" --ppi 216 "$paper/art/headboard.typ" "$paper/art/headboard.png"
-typst compile --root papers --ppi 128 --input paper=continuous-proving-ii \
-  --input art=art/headboard.png papers/house/cover.typ "$paper/art/cover.png"
+typst compile --root "$paper" --ppi 216 "$paper/art/replay.typ" "$paper/art/replay.png"
 ```
 
 ## Build
@@ -35,9 +33,9 @@ publish_paper() {
     --title "Continuous Proving II" \
     --kicker "White Paper" \
     --accent "#ad3826" --lang en \
-    --description "A good definition made a bad proof pass. Four Lean kernels, three coding agents and a reproducible experiment show what reviewers need to see when the software that checks a proof changes too." \
+    --description "One good definition made a bad proof pass. Fable, Astra and Opus follow the mistake through four Lean kernels. Try the companion experiment in Rox, then use rat to inspect a real proof in the Den." \
     --source "https://github.com/firstpair/brattle/tree/main/papers/continuous-proving-ii" \
-    --tags "Lean,Formal verification,AI,OxCaml,Blood,Rattle,C++,Vox,Rox,Den" "$@"
+    --tags "Lean,Formal verification,AI,OxCaml,Blood,Rattle,C++,Vox,Rox,rat,Den,Continuous Proving" "$@"
 }
 publish_paper --dry-run --no-build --no-deploy --no-icloud --no-smoke
 publish_paper --no-deploy

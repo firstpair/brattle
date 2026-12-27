@@ -14,6 +14,16 @@ end
 
 -- ::: {.beside} sets a narrow picture, which comes first in it, to the right of its text.
 local function div(div)
+  if div.classes:includes("casebooks") then
+    local out = pandoc.Blocks({ pandoc.RawBlock("typst", "#casebooks(") })
+    for _, book in ipairs(div.content) do
+      out:insert(pandoc.RawBlock("typst", "["))
+      out:insert(book)
+      out:insert(pandoc.RawBlock("typst", "],"))
+    end
+    out:insert(pandoc.RawBlock("typst", ")"))
+    return out, false
+  end
   if not div.classes:includes("beside") then return nil end
   local out = pandoc.Blocks({ pandoc.RawBlock("typst", "#beside[") })
   out:insert(div.content[1])

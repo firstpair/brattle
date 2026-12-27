@@ -7,6 +7,6 @@ lang: en-US
 publisher: First Pair Press
 rights: Copyright 2026 Alexy Khrabrov
 cover_image: art/cover.png
-description: A good definition made a bad proof pass. Four Lean kernels, three coding agents and a reproducible experiment show what reviewers need to see when the software that checks a proof changes too.
+description: One good definition made a bad proof pass. Fable, Astra and Opus follow the mistake through four Lean kernels. Try the companion experiment in Rox, then use rat to inspect a real proof in the Den.
 headboard_image: art/headboard.png
 headboard_layout: banner

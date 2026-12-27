@@ -7,7 +7,7 @@
   "stem": "continuous-proving-ii",
   "version": {
     "source": "literal",
-    "value": "0.2.0"
+    "value": "1.0.0"
   },
   "edition": "full",
   "dist": "dist",

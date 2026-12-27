@@ -6,7 +6,7 @@ The last definition didn't refer to the new one.
 
 We had been making the checker faster. It remembered the answers to questions it had already settled. Somewhere along the way we had taught it to forget the difference between two questions.
 
-In *Continuous Proving* we argued that somebody has to keep proving a package after it ships. Its dependencies change, so do its compiler and prover, and yesterday's proof may say little about the program you install today [1]. We had a suggestion for the division of labor. Let agents write proofs. Let people decide what the proofs should say.
+In [*Continuous Proving*, Part I](https://firstpair.org/books/continuous-proving/) we argued that somebody has to keep proving a package after it ships. Its dependencies change, so do its compiler and prover, and yesterday's proof may say little about the program you install today [1]. We had a suggestion for the division of labor. Let agents write proofs. Let people decide what the proofs should say.
 
 We put that division of labor to the test with Fable, Opus and Astra. We built four implementations of Lean's kernel, LeanOx in OxCaml, BLean in Blood, Orleans in Rattle and PluPlu in C++. We were changing the very machinery we had proposed to trust. In one experimental build of PluPlu, a faster way to apply a function let 40 of 45 ill-typed terms through. Opus caught its own mistake by reading the code [2, 3].
 
@@ -14,7 +14,7 @@ What should we keep from that afternoon?
 
 > Whenever a change makes two things count as the same, ask for two pairs of examples. On one pair the distinction should disappear. On the other it must survive. Run both pairs against the next checker.
 
-An agent can rewrite an evaluator in an afternoon. The examples that tell us which differences matter can outlive the evaluator, the agent and the language. I would put those examples under the same care as our public interfaces.
+An agent can rewrite an evaluator in an afternoon. The examples that tell us which differences matter can outlive the evaluator, the agent and the language. I would put those examples under the same care as our public interfaces. At the end of this paper you can try the idea in [Rox](https://firstpair.org/books/rox/). A single keystroke changes what a caller may count on. The prover says yes twice.
 
 # The definition that changed the answer
 
@@ -43,7 +43,9 @@ Opus wrote a test that makes 45 such pairs. Some discard a field of a structure,
 | Separate Arena submission, `5f089bb` | 0 | 0 |
 | On the Arena's board by morning, `e61f5d0` | 0 | 0 |
 
-All five builds accepted all the good files in both runs. On the first pair we also put back each definition by itself. Only `warm1` turned the bad answer into a yes. The four errors that persisted without the setup all concerned the type of a function's argument. Emptying a cache between declarations would have hidden most of the problem and left that part intact.
+All five builds accepted all the good files in both runs. On the first pair we also put back each definition by itself. Only `warm1` turned the bad answer into a yes. [*PluPlu* follows that one definition](https://firstpair.org/read/pluplu/chapters/chapter-007.html#a-definition-with-no-customers) through the cache. The four errors that persisted without the setup all concerned the type of a function's argument. Emptying a cache between declarations would have hidden most of the problem and left that part intact.
+
+![Each column follows one bad file through the experimental PluPlu build. Gold marks a false acceptance. The bottom row keeps the very same error and removes five earlier definitions.](art/replay.png){width=100% alt="PluPlu build 300d6f8 accepted 40 of 45 invalid files with the five earlier definitions and four without them."}
 
 That made 190 files in all. We ran them through stock Lean, LeanOx, BLean and Orleans. All four agreed with the intended answers. We checked the diagnostics on the opening example as well. Each rejected the application for a type mismatch. The bad PluPlu revision was on a development branch. The first two revisions submitted in Arena pull request 612 didn't contain it. The one that was merged contains both the shortcut and its repair, which is why we ran all 190 files again on that one [2, 3, 5].
 
@@ -57,6 +59,22 @@ A mathematician writes a theorem and may spend pages telling Lean how to find a 
 
 Accepting Mathlib, Lean's large library of mathematics, is a feat of reading and checking. It says nothing about whether the same program could have understood the mathematicians' source, run their tactics or built the library. LeanOx goes furthest into those other jobs. BLean has a source language fragment of its own. The Orleans and PluPlu entries start at the export.
 
+The four books are together on First Pair's [Formal Verification shelf](https://firstpair.org/#library-shelf-formal-verification). Open any one beside the next example and follow a function call from the file to the worker that checks it.
+
+::: {.casebooks}
+[![Cover of The LeanOx Guide](../house/books/leanox.jpg){width=54%}\
+**The LeanOx Guide** · OxCaml](https://firstpair.org/books/leanox/)
+
+[![Cover of BLean](../house/books/blean.jpg){width=54%}\
+**BLean** · Blood](https://firstpair.org/books/blean/)
+
+[![Cover of Orleans](../house/books/orleans.jpg){width=54%}\
+**Orleans** · Rattle](https://firstpair.org/books/orleans/)
+
+[![Cover of PluPlu](../house/books/pluplu.jpg){width=54%}\
+**PluPlu** · C++](https://firstpair.org/books/pluplu/)
+:::
+
 ## Follow one application
 
 A call such as `f x y` arrives in pieces. One row applies `f` to `x`. Another applies that result to `y`. A million later expressions can point at either row. Expanding them all into separate trees would make the checker spend its day copying.
@@ -65,7 +83,7 @@ In all four programs the reader gives terms small addresses. Workers share the f
 
 Follow that call a little further and the programs part company.
 
-**LeanOx, in OxCaml.** An ordinary theorem goes to the evaluator. For an inductive type such as a list, Lean generates rules for defining functions over its constructors. LeanOx can go back to the syntax to reconstruct and compare those rules. Two pieces of code that compute alike can still differ in what the file was entitled to declare. LeanOx also reads compiled Lean modules. A separate Lean proof shows how its scheduler's ranges cover the work without overlap, assuming distinct claims on chunks and workers that finish [6].
+**LeanOx, in OxCaml.** An ordinary theorem goes to the evaluator. For an inductive type such as a list, Lean generates rules for defining functions over its constructors. LeanOx can go back to the syntax to reconstruct and compare those rules. Two pieces of code that compute alike can still differ in what the file was entitled to declare. The converse is just as dangerous. In [“When 0 is 1”](https://firstpair.org/read/leanox/chapters/chapter-006.html#an-addition-that-forgets) two definitions with the same name compute different sums. LeanOx also reads compiled Lean modules. A separate Lean proof shows how its scheduler's ranges cover the work without overlap, assuming distinct claims on chunks and workers that finish [6].
 
 **BLean, in Blood.** The reader expects the next row number. On a common form of application it compares the incoming digits with the number it expects, already written out. Unusual layouts go back to a general reader. A fast first pass evaluates declarations. A second pass can read the file again, compare the graphs and use a checker that substitutes expressions for variables. If the graphs differ it has to check everything again [7].
 
@@ -118,11 +136,13 @@ By morning the board had newer revisions of two of them. The files were the same
 
 PluPlu now led both columns. Its reference checker had begun to remember comparisons that failed, among other changes, and the instructions it spent on the eight bad files fell from 126 billion to under three [9]. Orleans went the other way. Its new revision cut the instructions on Mathlib from 568 billion to 234. On the eight bad files they went from 106 billion to 202, so the machine isn't to blame for the slower column. The cause has since been measured. Where a small file's own order can be used, the new revision first checks it in that order, and checks anything that isn't accepted there once more in Lean's order, which gives the verdict. Three of the eight bad files were worked through twice that way. A development revision that ends the first pass as soon as a declaration takes long brings the eight files back to 110 billion, by Orleans's own counter, with all eight still rejected. It isn't in the Arena yet.
 
-A team that watched only Mathlib would have celebrated both revisions and learned nothing about the second one.
+A team that watched only Mathlib would have celebrated both revisions and missed the extra work on bad files.
 
 By half past eight the same morning the board had moved again. PluPlu's next revision checked Mathlib with 197 billion instructions instead of 272, and the clock went up, from 7.46 seconds to 8.30. Orleans came down to 8.35 seconds and 165 billion, and still spent 190 billion on the eight bad files. In both runs the eight workers stood idle for about a third of the time, probably waiting for the file. Each number is one run on a machine of its own [3, 4]. Less work isn't always less time, even for the same program and the same file.
 
-Accepting or rejecting: which column will pay for a team of agents? For a nightly replay of published work I would start with the first. For a search that sends the kernel a stream of plausible mistakes, I would start by counting what gets through the elaborator and how long the failed attempts take. Eight deliberately difficult files tell us where to look. They cannot tell us the mixture our agents will send.
+[The opening race in *Orleans*](https://firstpair.org/read/orleans/chapters/chapter-001.html) freezes that order. PluPlu finished first, Orleans second and the Rust entry AITP third at 8.50 seconds. That was the column I cared most about. A twentieth of a second between our own entries is a poor reason to choose which checker to trust.
+
+Which column will pay for a team of agents? For a nightly replay of published work I would start with the first. For a search that sends the kernel a stream of plausible mistakes, I would start by counting what gets through the elaborator and how long the failed attempts take. Eight deliberately difficult files tell us where to look. They cannot tell us the mixture our agents will send.
 
 The measure I want from a proving service is the time and cost from asking a question to getting the first checked answer, **including the cost of every abandoned attempt**. A faster way to say no may buy more mathematics per day than a faster replay of Mathlib.
 
@@ -130,31 +150,31 @@ The measure I want from a proving service is the time and cost from asking a que
 
 On the Mac we kept BLean and Blastra side by side, and PluPlu and Pluca. On Morrobay the two Rattle trees were Orleans and Ordeal. The second name in each pair gave Astra room to change the same code that Opus was changing. Fable also worked on LeanOx and took a turn at BLean's evaluator and reader. The branches crossed. To see who did what, you need the reviews and the commits, including the experiments that lost [10, 11, 12, 13].
 
-The clearest comparison came when all three were trying to lower the cost of applying a function.
+The clearest comparison came when all three were trying to lower the cost of applying a function. Here are their three accounts, reconstructed in the first person from the work logs, reviews and code [10, 11, 12, 13].
 
 ## Fable counted the work inside a step
 
-Fable instrumented the Blood kernel and profiled one worker on Lean's `Init` library. Building values took 53% of the instructions in the profile. A striking expense was the work around an argument before anybody looked at its value.
+I instrumented the Blood kernel and profiled one worker on Lean's `Init` library. Building values took 53% of the instructions in the profile. A striking expense was the work around an argument before anybody looked at its value.
 
-Fable put arguments on the stack as they became available, saving a pass that filled the space with zeros. It kept information about variables in the frame that was going to need it. On a separate Apple silicon run the count fell from 27.80 to 26.94 billion instructions on `Init`. More interesting was the list of things that stayed exactly the same, down to the counts of values, environments, cells, steps and fuel [11]. That is a powerful way to argue that the new code does the old job more cheaply.
+I put arguments on the stack as they became available, saving a pass that filled the space with zeros. I kept information about variables in the frame that was going to need it. On a separate Apple silicon run the count fell from 27.80 to 26.94 billion instructions on `Init`. More interesting was the list of things that stayed exactly the same, down to the counts of values, environments, cells, steps and fuel [11]. That is a powerful way to argue that the new code does the old job more cheaply.
 
-In LeanOx the same attention to where the time went took Fable outside the kernel. Workers were returning memory to the operating system while their neighbors were still touching nearby pages. Give each worker a contiguous run of modules and release the buffers afterwards. At 24 workers that stage of assembling compiled Mathlib went from 1.49 seconds to 0.32 [11].
+In LeanOx the profile took me outside the kernel. Workers were returning memory to the operating system while their neighbors were still touching nearby pages. Give each worker a contiguous run of modules and release the buffers afterwards. At 24 workers that stage of assembling compiled Mathlib went from 1.49 seconds to 0.32 [11].
 
 ## Opus changed what a step was
 
-Opus asked why the C++ checker should have to make a value for every term it checked. It rewrote the evaluator to check rows where they stood. The arguments of a call could serve directly as the environment of the function body. Values mentioning a local variable went into a store that could be cleared sooner. Across eight files the change added 1,720 lines and removed 860 [10].
+Why should I have to make a value for every term I check? I rewrote the evaluator to check rows where they stood. The arguments of a call could serve directly as the environment of the function body. Values mentioning a local variable went into a store that could be cleared sooner. Across eight files the change added 1,720 lines and removed 860 [10].
 
 Fable's test of unchanged work counts would have ruled out the very gain Opus wanted. Here we had to compare answers at the far end. And we had to ask what the new representation could no longer tell us.
 
-A later change on that branch brought us the opening example. The work log records that the 498 local cases passed. So did a comparison of both kernels on `Init`. Three minutes after reporting the results, Opus withdrew the revision. It had reread the shortcut. The correction came with the 45 pairs. The enduring contribution of that afternoon may be the test generator [2, 3].
+A later change on that branch brought us the opening example. The work log records that the 498 local cases passed. So did a comparison of both kernels on `Init`. Three minutes after reporting the results, I withdrew the revision. I had reread the shortcut. The correction came with the 45 pairs. The enduring contribution of that afternoon may be the test generator [2, 3].
 
 ## Astra changed the experiment
 
-In Blood, Astra put two expensive comparisons in one theorem. The first did poorly with a shortcut for matching expressions. The second badly needed it. A proposed limit let the first comparison delay another attempt even after it had returned. The second paid for the first. Put the two in separate theorems and the effect disappears.
+In Blood, I put two expensive comparisons in one theorem. The first did poorly with a shortcut for matching expressions. The second badly needed it. A proposed limit let the first comparison delay another attempt even after it had returned. The second paid for the first. Put the two in separate theorems and the effect disappears.
 
 On that mixed input the original program took 416.5 million instructions. The proposed limit took 1,809 million. A revised policy that restored the allowance on return from each comparison took 374.3 million. These were medians of three runs with one worker. The revised limit stayed experimental [12]. A timing on each half in isolation would have given us no reason to change the lifetime of the allowance.
 
-In Pluca, Astra built the separate evaluator for closed decisions. On Morrobay, Astra fit the head and length of a call into the spare word and tested the point at which each field stopped fitting. These changes went into the submissions. The distinction mattered in both. When the compact calculation runs out of room it has to know how to give the work back [9, 13].
+In Pluca, I built the separate evaluator for closed decisions. On Morrobay, I fit the head and length of a call into the spare word and tested the point at which each field stopped fitting. These changes went into the submissions. The distinction mattered in both. When the compact calculation runs out of room it has to know how to give the work back [9, 13].
 
 ## Where the approaches met
 
@@ -208,11 +228,13 @@ Astra found an earlier BLean development build in which exchanging the order of 
 
 ## Five seats
 
-In *The Brattle Ferry* a charter buys the whole queue or buys nothing. The queue is `332`. There are five seats. The first family of three fits, the second doesn't. A clerk who sells individual tickets can leave two seats. A clerk who refuses the charter must leave five [16].
+In [*The Brattle Ferry*](https://firstpair.org/books/brattle/) a charter buys the whole queue or buys nothing. The queue is `332`. There are five seats. The first family of three fits, the second doesn't. A clerk who sells individual tickets can leave two seats. A clerk who refuses the charter must leave five [16].
 
 We deliberately moved the assignment of the remaining seats ahead of the decision to refuse. The Blood type check passed. Both its native and virtual-machine tests reported two where five were expected. Rattle stopped at a clause called `intact`. It says that a false return leaves the new seat count equal to the old one.
 
 The Blood library requests no host capabilities. Its client requests standard I/O. Blood 0.0.25 reports five proved arithmetic and indexing sites in the unmodified package. Its `requires` and `ensures` conditions are checked at run time. An `assert` in a test checks the run we gave it. Which of those says that a refused sale leaves five seats? Here it is the test. In Rattle we wrote an explicit postcondition about every refusal. We chose the specifications. We could have left that clause out of Rattle too.
+
+[*BLean* takes a single boarding decision back to the Den](https://firstpair.org/read/blean/chapters/chapter-019.html#four-runs-three-entries). Change one no to yes in a table of 65,536 answers. Leave the seat count alone. In a private registry the first two successful runs shared one entry. The wrong answer began a second. Fixing it began a third. If we kept only the latest table we would have lost the one day worth asking about.
 
 Now suppose a payment service is added. The count in memory may be unchanged and the customer may still have been charged. Someone must read the new effect and ask what counts as a sale. Does a hold count? Who releases it? What happens if the reply is lost and the clerk tries again? The old assertion about five seats can stay true through all of this.
 
@@ -256,17 +278,84 @@ I would add three things to the registry.
 2. **Name the path that answered.** Record the reader, the version of the rules, whether the fast or reference checker decided, and the checks actually performed. Mark a result obtained by assuming a dependency. Keep an independent verdict alongside it when one exists.
 3. **Keep examples that can overturn the answer.** With a change to a checker, run its old failures, their good twins and a selection of earlier successes from scratch. If a bad file stops reaching the kernel, record the loss of that test even if the exit code is unchanged.
 
-This is a proposal. Keeping every internal step would soon cost more than replay. Start with the identities needed to find the affected releases, retain the inputs and make a detailed trace an option on replay. If we cannot tell which releases used a suspect optimization, we owe every release built by that checker another run.
+Recording every internal step would soon cost more than replay. Start with the identities needed to find the affected releases, retain the inputs and make a detailed trace an option on replay. If we cannot tell which releases used a suspect optimization, we owe every release built by that checker another run.
 
 I would hire for a skill we seldom test today. Hand a candidate two implementations that disagree. Give them an afternoon to find the smallest case on which the difference matters, decide whose promise it breaks and make the case run against both. We can already ask an agent for a third implementation. The scarce judgment is deciding which answer a fourth one must give.
 
-The first paper asked suppliers what was proved, with which prover and when. I would add one request at the next demonstration.
+```{=typst}
+#pagebreak(weak: true)
+```
+
+# Rox at a full tank
+
+Part I asked for three answers at my desk. What did I approve? What did we prove? Does the proof apply to the program I am about to run? Here is how far I can get today.
+
+## What ships in Rox 0.2.1
+
+Install [the Rox extension](https://github.com/querygraph/rox/releases/tag/v0.2.1) in VS Code. Run **Rox: Check Setup** and **Rox: Open an Example**. Find `room` [19].
+
+```rust
+//@ panics only when tank.limit < tank.level
+pub fn room(tank: &Tank) -> u32 {
+    tank.limit - tank.level
+}
+```
+
+Click **Verify**. Read the rule. A tank can hold ten liters and has ten in it. Is the function allowed to panic? If you agree that a full tank must never cause a panic, choose **Approve this rule**. The rule still leaves open which number it returns.
+
+Now insert an equals sign, making `<` into `<=`. Leave the file unsaved and click **Verify** again. Rox reports both *proved* and *approved rule changed*. The subtraction is untouched. It still gives zero. Accept that edit and the next version can panic on a full tank without breaking the rule.
+
+Go back to the original and try giving `tank.limit` a local name instead. That changes the code. The approval survives. There are our two pairs.
+
+To repeat our command-line experiment, start with a file called `tank.rs` containing only `Tank` and `room` from the original example. The full example has a separate multiplication in `percent` that can panic. Verify and approve the original rule in this file. Use **Export Approved Rules…** to save `rox-approvals.json` beside it.
+
+With the [Rox 0.2.1 command](https://github.com/querygraph/rox/blob/v0.2.1/README.md#setup) on the path, an agent or a CI job can compare each saved edit with that export.
+
+```sh
+rox check tank.rs --approved rox-approvals.json --json
+```
+
+Here are our four runs. We used a fixed copy of the original rule's digest in the export format in place of a person's approval [19].
+
+| Edit from the original | Rule proved | Approval | Exit |
+| --- | --- | --- | ---: |
+| None | Yes | Approved | 0 |
+| Name the limit locally | Yes | Approved | 0 |
+| Permit a panic at equality | Yes | Changed | 1 |
+| Restore the original | Yes | Approved | 0 |
+
+The comparison needs yesterday's approvals. Let an agent replace that file with today's promises before it runs the check and you have asked the author of a change whether the change agrees with itself.
+
+## What rat can read in the Den
+
+Try the other end of the job. With rat at revision `348167c` you can read a saved Rox report two ways [20].
+
+```sh
+rat info rox:percent-encoding@2.3.2 --functions
+rat info rox:percent-encoding@2.3.2 --functions --json
+```
+
+I can read the first. An agent can read the second. Neither command runs a new proof. In [*Orleans*, “A Rust function with two answers”](https://firstpair.org/read/orleans/chapters/chapter-015.html#a-rust-function-with-two-answers), revision 2 of this changed copy has 25 functions. Twelve are proved for everything asked of them. Thirteen are partial.
+
+Take `percent_encode_byte` at line 73. Its safety is proved. *Never panics* is open. At line 96 the prover could not rule out an error reaching `unwrap`. I can now give an agent a very small assignment. Find a byte that gets an error there, or show why none can. Keep the rule. Bring back the argument.
+
+First check which copy I use. The Den entry is for a changed crate, with particular features and build settings. If my lock file points to the original from crates.io, we have work to do before that answer can help me.
+
+## What comes next in VS Code
+
+The next step is to let people in VS Code and agents at the command line use Rox to drive rat and consult the Den. Two parts are working in development [20, 21]. The Rox source at `a0f5326` adds `rox verdicts PATH`. It reports a local check in the same `verdicts-1` format as the second command above. An agent can read both reports with one piece of code. It still has to compare what was checked.
+
+In a local prototype of our shared VS Code extension, a reader can ask for the packages beside a lock file. With `Cargo.lock` the view asks rat to run `rat cargo --check --json`. With `rat.lock` it asks for `rat audit --json`. It shows rat's answer and drops an answer that has gone stale. This view is read-only. Neither it nor the new command comes in Rox 0.2.1.
+
+Next I want to go straight from that package to line 96, see the change the Den copy needed and ask for a fresh check with my versions. An agent should be able to return the same case to my editor with the old and new answers side by side. For a Blood dependency, show the bounds the compiler proved and the contracts it checks at run time. For a Rattle package, show the caller's proof against the locked versions. For OxCaml, let the reader follow Vox back to the generated AnTT. Each language has its own answer.
+
+The first demonstration I would ask for in Rox is a tank with ten liters in it. Let the agent make the change. Let it prove the new rule. Hand me the one case where my customer has lost a promise. Once that works for a proof checker, I know which demonstration to ask for next.
 
 Give me the version that made the mistake. Show me the test that catches it. Now add one good definition before it and run it again.
 
 # Sources and method
 
-This is a case study of our own work. The Arena entries and pull requests are snapshots. The development notes tell us why a change was tried. Where we repeated a run for this paper, the inputs, commands or measurements are in the accompanying `evidence` directory. The links to the four checkers are to the revisions we describe, and Orleans and PluPlu have moved on since. I worked with Codex on this second paper, including the replay experiment and the comparison of Arena results. Claude Opus 5.6 brought both up to the board of December 27.
+This is a case study of our own work. The Arena entries and pull requests are snapshots. The development notes tell us why a change was tried. Where we repeated a run for this paper, the inputs, commands or measurements are in the accompanying `evidence` directory. The links to the four checkers are to the revisions we describe, and Orleans and PluPlu have moved on since. I worked with Codex on the replay experiment and the comparison of Arena results. Claude Opus 5.6 brought both up to the board of December 27. Astra revised the pair with me and checked the Rox examples with the help of the Astra reviewing Rox. The four linked books and their covers are from First Pair Press.
 
 1. Alexy Khrabrov, [Continuous Proving](https://firstpair.org/books/continuous-proving/), first edition, and its [source and experiments](https://github.com/firstpair/brattle/tree/eec4bb9137e17d410d941f86aa8c9f5b988c2d6a/papers/continuous-proving).
 2. PluPlu, [early application](https://github.com/firstpair/pluplu/commit/300d6f8bc780588f2ad6b61fcca60a4d7057fcc3), [repair](https://github.com/firstpair/pluplu/commit/fd9ab824c56edc3653cc83d14065b7948fafc4b4) and [the original generator](https://github.com/firstpair/pluplu/blob/fd9ab824c56edc3653cc83d14065b7948fafc4b4/tests/left_out.py).
@@ -286,3 +375,6 @@ This is a case study of our own work. The Arena entries and pull requests are sn
 16. [The Brattle Ferry](https://firstpair.org/read/brattle/), [Blood library](https://github.com/firstpair/brattle/blob/main/examples/blood/ferry.blood), [Rattle library](https://github.com/firstpair/brattle/blob/main/examples/rattle/src/lib.rt) and [refusal experiment](https://github.com/firstpair/brattle/blob/main/scripts/refusal.sh).
 17. Rysana, [FTLC](https://github.com/rysana-os/ftlc), and the [PluPlu build recipe](https://github.com/firstpair/pluplu/blob/5f089bbe50ff41a3846738ee872bc60dc5ccb0eb/Makefile).
 18. [rat's design](https://github.com/querygraph/rat/blob/a2dd340d8ecff7f3e2106f2533d9d6f243cb3b5f/DESIGN.md), [the Den](https://github.com/querygraph/den) and [the disposable registry experiment](https://github.com/firstpair/brattle/blob/main/scripts/den.sh).
+19. Rox 0.2.1, [the tank](https://github.com/querygraph/rox/blob/v0.2.1/editors/vscode/example/tank.rs), [the editor test](https://github.com/querygraph/rox/blob/v0.2.1/editors/vscode/test/host.ts#L48-L78) and [our command-line experiment](https://github.com/firstpair/brattle/blob/main/papers/continuous-proving-ii/evidence/tank.md). The experiment uses the Intel Mac binary from the released extension. The editor test exercises approval in VS Code.
+20. rat, [reading function verdicts](https://github.com/querygraph/rat/blob/348167cdf7302783169dddb4696ce5cccf2baab7/guide/10-other-languages.md#function-by-function), and Rox, [the development command](https://github.com/querygraph/rox/blob/a0f5326c3d12cebf6145b8b8e68be0cae34a6570/README.md). We queried the Den on 27 December 2026. Later revisions can change the answer for the same crate version.
+21. [Rox development notes](https://github.com/querygraph/rox/blob/a0f5326c3d12cebf6145b8b8e68be0cae34a6570/ROX.md) and the local Grotto package view, revision `426702d`, `editors/rat/README.md`. The prototype was tried with recorded answers in VS Code. The proposed jump to a function and the fresh check from that view are still to come.

@@ -4,8 +4,8 @@ White papers from First Pair. Each has a folder of its own here, beside the book
 
 | Paper | About | Status |
 | --- | --- | --- |
-| [Continuous Proving](continuous-proving/paper.md) | What comes after CI/CD when software is written with its proofs | [1.1.1](https://firstpair.org/books/continuous-proving/) |
-| [Continuous Proving II](continuous-proving-ii/paper.md) | What four Lean kernels taught us about engineering with AI | Draft · [Evidence](continuous-proving-ii/evidence/) |
+| [Continuous Proving](continuous-proving/paper.md) | What comes after CI/CD when software is written with its proofs | [1.2.0](https://firstpair.org/books/continuous-proving/) |
+| [Continuous Proving II](continuous-proving-ii/paper.md) | What four Lean kernels taught us about engineering with AI | [1.0.0](https://firstpair.org/books/continuous-proving-ii/) · [Evidence](continuous-proving-ii/evidence/) |
 
 ## Add a paper
 
@@ -27,3 +27,5 @@ Then write `my-paper/paper.md`, fill in what says TODO, and add a line to the ta
 | `evidence/` | Scripts and data behind the paper's own numbers, if it has any |
 
 `house/` has what all papers share: the print layout, the web style and the cover.
+
+The four checker covers in `house/books/` are scaled copies of First Pair’s published covers for [LeanOx](https://firstpair.org/leanox/cover/), [BLean](https://firstpair.org/blean/cover/), [Orleans](https://firstpair.org/orleans/cover/) and [PluPlu](https://firstpair.org/pluplu/cover/). Both papers embed them for offline reading. The `casebooks` block keeps the same order and links in every format.

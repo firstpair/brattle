@@ -81,3 +81,7 @@ With FTLC 0.4.24 and Homebrew Clang 21.1.8 on PATH, run `python3 build_time.py "
 ## The ferry and registry
 
 From the Brattle repository root run `papers/paper.py check`. For the working examples follow the [toolchain instructions](../../../README.md). Run `scripts/check.sh` and `scripts/refusal.sh` with each of `blood`, `rat` and `foundation`. Run `scripts/den.sh` with rat. We used Blood 0.0.24 for the ferry, rat 0.3.0 and Foundation 0.1.0-preview.3, and repeated the Blood check, its tests and the refusal with Blood 0.0.25. The results were the same. Both Blood test engines caught the early assignment. Both Rattle runs stopped on the `intact` clause. The clean clients printed `line 1 2` and `charter false 5`. The Den run used only the disposable local registry.
+
+## The Rox experiment
+
+[The full tank](tank.md) gives the four command-line results for the closing example and the exact inputs to [the replay script](tank.py). It runs separately from the historical checker experiments.

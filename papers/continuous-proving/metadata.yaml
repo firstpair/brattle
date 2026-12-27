@@ -2,11 +2,11 @@ title: Continuous Proving
 subtitle: What comes after CI/CD when software is written with its proofs
 title_stem: continuous-proving
 author: Alexy Khrabrov
-date: 26 December 2026
+date: 27 December 2026
 lang: en-US
 publisher: First Pair Press
 rights: Copyright 2026 Alexy Khrabrov
 cover_image: art/cover.png
-description: A proof is about exact code, exact dependencies, an exact prover and an exact build, and all four keep moving. This white paper argues that software has turned toward formal verification for good, and designs the third stage of CI/CD, with a registry that remembers what is proved and since when.
+description: What happens to a proof after the program ships? A Rust function, four Lean checkers and a registry that remembers show why CI/CD needs Continuous Proving and what Rox should do for people and agents.
 headboard_image: art/headboard.png
 headboard_layout: banner

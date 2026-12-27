@@ -53,6 +53,12 @@
 #show table.cell: set block(breakable: false)
 #set figure(numbering: none)
 #show figure: set block(breakable: false)
+// A pair of rows with the same linked covers and labels as the reader.
+#let casebooks(..books) = block(breakable: false, above: 1.3em, below: 1.3em, width: 100%)[
+  #set text(font: sans, size: 10pt)
+  #set align(center)
+  #grid(columns: (1fr, 1fr), row-gutter: 16pt, ..books.pos())
+]
 // A narrow picture to the right of the text that it belongs to.
 #let beside(picture, body) = block(breakable: false, above: 1.2em, below: 1.2em, grid(columns: (1fr, 1.7in), column-gutter: 20pt, body, {
   show figure.caption: set text(font: sans, size: 9pt)
