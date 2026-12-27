@@ -36,5 +36,6 @@ The push of First Pair's repository deploys it. Compare the public PDF and EPUB 
 
 ## Published editions
 
-- 1.1.0 (`1.1.0-a123da50`), 26 December 2026, with the author's preface: https://firstpair.org/books/continuous-proving/
+- 1.1.1 (`1.1.1-a09b15d9`), 27 December 2026, with PluPlu's result: https://firstpair.org/books/continuous-proving/
+- 1.1.0 (`1.1.0-a123da50`), 26 December 2026, with the author's preface
 - 1.0.0 (`1.0.0-eec4bb91`), 26 December 2026
