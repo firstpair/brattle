@@ -1,0 +1,5 @@
+#![dialect(Rust)]
+pub fn get(s: &[u8], i: usize) -> u8 {
+    if i + 1 > s.len() { return 0; }
+    unsafe { *s.get_unchecked(i) }
+}

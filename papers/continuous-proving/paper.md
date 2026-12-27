@@ -152,7 +152,7 @@ This is one entry from the public record:
 }]
 ```
 
-As far as we know, the den is the first proving registry for more than one language: Rattle packages and Rust crates today, and Blood next. The two languages share one signed list, so a change in either has to pass the checks of the whole den. They don't share a vocabulary they haven't earned. A Blood page will say how many checks were proved in advance and how many run with the program, and it won't call that "proved".
+As far as we know, the den is the first proving registry for more than one language: packages for Rattle and Blood, and Rust crates. They share one signed list, so a change to any of them has to pass the checks of the whole den. They don't share a vocabulary they haven't earned. A Blood page says how many safety checks were proved in advance, and that the contracts are only checked while the program runs. It doesn't call the package "proved". The [Blood shelf](https://den.blood.fast) opened on 26 December 2026 with one package.
 
 # The design ahead
 
@@ -261,7 +261,7 @@ A proof answers the question that was asked. If the contract is wrong, the progr
 
 Every proof ends somewhere. Rattle's end at a model of the processor and of Linux, whose match with the real ones is tested and not proved. Its authors warn against using it to verify hostile code [12]. A registry that accepts proofs from strangers therefore needs sealed machines, and in time a second checker.
 
-Our own practice is young. The den has one signing key and one keeper. It still asks Rattle packages to be proved whole, and takes only Rust crates in part. The nightly job covers the Rattle packages and not yet the crates. It proves things again, and the improving is done by Rox and by people. The first full run was today. The den checks a package's theorems, while Rattle's final verdict on an executable takes Rattle's own complete build.
+Our own practice is young. The den has one signing key and one keeper. It still asks Rattle packages to be proved whole, and takes only Rust crates and Blood packages in part. The nightly job covers the Rattle packages, and not yet the crates or Blood. It proves things again, and the improving is done by Rox and by people. The first full run was today. The den checks a package's theorems, while Rattle's final verdict on an executable takes Rattle's own complete build.
 
 # Others on this road
 
@@ -305,6 +305,6 @@ Tests became normal when they became cheap and ran by themselves on every change
 22. Andrey Chudnov and others, [Continuous Formal Verification of Amazon s2n](https://link.springer.com/chapter/10.1007/978-3-319-96142-2_26), 2018.
 23. Peter O'Hearn, [Continuous Reasoning: Scaling the Impact of Formal Methods](https://ai.meta.com/research/publications/continuous-reasoning-scaling-the-impact-of-formal-methods/), 2018.
 
-The den's numbers are those of its signed list 30, of 26 December 2026. [rat](https://github.com/querygraph/rat), [Rox](https://github.com/querygraph/rox) and the [rules of the den](https://github.com/querygraph/den) are public. The author makes all three.
+The den's numbers are those of its signed list 32, of 26 December 2026. [rat](https://github.com/querygraph/rat), [Rox](https://github.com/querygraph/rox) and the [rules of the den](https://github.com/querygraph/den) are public. The author makes all three.
 
 I wrote this paper with Claude Opus 5.6, which also counted the projects and read the sources.

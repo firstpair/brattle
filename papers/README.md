@@ -4,7 +4,7 @@ White papers from First Pair. Each has a folder of its own here, beside the book
 
 | Paper | About | Status |
 | --- | --- | --- |
-| [Continuous Proving](continuous-proving/paper.md) | What comes after CI/CD when software is written with its proofs | Draft |
+| [Continuous Proving](continuous-proving/paper.md) | What comes after CI/CD when software is written with its proofs | [1.0.0](https://firstpair.org/books/continuous-proving/) |
 
 ## Add a paper
 

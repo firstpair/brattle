@@ -21,3 +21,15 @@ Counted on 26 December 2026 with `count.py`, which reads GitHub through the `gh`
 | Haskell | 24 (3%) | 3 (0%) |
 
 What this can't show: work in private or in an employer's repositories, how much code each project has, whether a project is any good, and whether its author stays. The list is kept by volunteers and may miss projects or include some that have little to do with Blood.
+
+# The function at the start
+
+`opening/` has the same four lines twice, for Cargo and for Rattle. Tried on 26 December 2026.
+
+```sh
+cd opening/cargo && cargo run --release                          # largest usize: 77, the byte in front of the slice
+RUSTFLAGS="-C overflow-checks=on" cargo run --release            # stops: attempt to add with overflow
+cd ../rattle && rat prove                                        # every proof checks
+```
+
+With `if i > s.len()` in place of `if i + 1 > s.len()`, Rattle refuses it: it asks for a proof that the index fits, and there is none.
