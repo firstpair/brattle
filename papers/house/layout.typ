@@ -51,7 +51,15 @@
 #show table: set align(left)
 #show table.cell.where(y: 0): set text(fill: white, weight: "bold")
 #show table.cell: set block(breakable: false)
+#set figure(numbering: none)
 #show figure: set block(breakable: false)
+// A narrow picture to the right of the text that it belongs to.
+#let beside(picture, body) = block(breakable: false, above: 1.2em, below: 1.2em, grid(columns: (1fr, 1.7in), column-gutter: 20pt, body, {
+  show figure.caption: set text(font: sans, size: 9pt)
+  show figure.caption: set par(leading: .45em)
+  show figure.caption: it => align(left, it.body)
+  picture
+}))
 #text(fill: clay)[#label("FIRST PAIR  /  WHITE PAPER")]
 #v(12pt)
 $if(artwork)$

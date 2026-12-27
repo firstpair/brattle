@@ -16,6 +16,11 @@ pre { background: #eef4f3; border-left: 3px solid #147d77; padding: .9rem; white
 pre code, pre > code.sourceCode, pre > code.sourceCode > span { white-space: pre-wrap !important; overflow-wrap: anywhere; font-size: inherit; }
 pre > code.sourceCode > span { display: inline !important; }
 .sitenav .navlink { font-size: .92em; }
+.beside { overflow: hidden; margin: 1em 0; }
+.beside > p { margin-top: 0; }
+.beside figure { float: right; width: 11rem; max-width: 40%; margin: .3em 0 .6em 1.5em; }
+.beside figure img { display: block; width: 100%; height: auto; }
+.beside figcaption { font-family: system-ui, sans-serif; font-size: .8em; line-height: 1.35; margin-top: .5em; }
 @media screen and (max-width: 42em) {
   body { padding: .85em; font-size: 1rem; }
   pre { font-size: .8rem; }
