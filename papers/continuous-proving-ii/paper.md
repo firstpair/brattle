@@ -308,10 +308,6 @@ Recording every internal step would soon cost more than replay. Start with the i
 
 I would hire for a skill we seldom test today. Hand a candidate two implementations that disagree. Give them an afternoon to find the smallest case on which the difference matters, decide whose promise it breaks and make the case run against both. We can already ask an agent for a third implementation. The scarce judgment is deciding which answer a fourth one must give.
 
-```{=typst}
-#pagebreak(weak: true)
-```
-
 # Rox at a full tank
 
 Part I asked for three answers at my desk. What did I approve? What did we prove? Does the proof apply to the program I am about to run? Here is how far I can get today.
