@@ -42,3 +42,7 @@ publish_paper --no-deploy
 ```
 
 The push of First Pair's repository deploys it. Compare the public PDF and EPUB with `dist`, and open the page, the reader and the chapters.
+
+## Published editions
+
+- 1.0.0 (`1.0.0-83f4e1d6`), 27 December 2026, with the four checkers and the Rox experiment at [First Pair](https://firstpair.org/books/continuous-proving-ii/)
